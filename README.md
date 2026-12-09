@@ -2,8 +2,8 @@
 
 ## Table of Contents
 
--[License](#License)
--[Citation](#Citation)
+- [License](#License)
+- [Citation](#Citation)
 
 
 ### Overview
