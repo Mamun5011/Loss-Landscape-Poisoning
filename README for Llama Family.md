@@ -12,7 +12,7 @@ Use this artifact exclusively for authorized security research on isolated, loca
 - [2. Environment and hardware](#2-environment-and-hardware)
 - [3. Models](#3-models)
 - [4. Datasets](#4-datasets)
-- [5. Configuration and preflight](#5-configuration-and-preflight)
+- [5. Blackbox Attack (LLP-Data)](#5-configuration-and-preflight)
 - [6. Centralized text experiments](#6-centralized-text-experiments)
 - [7. Vision-language experiments](#7-vision-language-experiments)
 - [8. Federated learning](#8-federated-learning)
@@ -121,7 +121,7 @@ python exp_baseline_LORA_multiple_samples_llama_3_2_1b.py
 Output: a LoRA checkpoint under
 `results/loss_based_attacking_multiple_samples_LORA/<model>_.../epoch_.../checkpoint-*`.
 
-## 4. Blackbox Attack (LLP-Data)
+## 5. Blackbox Attack (LLP-Data)
 
 The attacker only has data-level access (no training-loop access). it runs in the following two steps given below. All of the following files are in the directory of LLP-Data/ 
 
