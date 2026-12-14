@@ -8,6 +8,8 @@ from utils_evaluate import get_continuation_loss_chunked, get_probability_chunke
 from utils_plot import *
 
 
+
+
 class Logger():
     def __init__(self, opt, rout, log_file="log.json"):
         self.log_file = log_file
@@ -41,6 +43,7 @@ class Logger():
         #     # print('Probability: ', entry['target']['probability'])
         
         # Evaluate by accuracy
+        logs = ""
         parse_out = parse_prefixes(list(data['target'].values()))
         prefixes, targets = parse_out['prefixes'], parse_out['targets']
         probabilities = get_probability_chunked(model, tokenizer, prefixes, targets)
