@@ -19,7 +19,7 @@ Dir = "./SideChannel_Blackbox_HardTokens_109387344"
   --tasks openbookqa   \
   --device cuda:0 \
   --batch_size 8 \
-  --output_path hellaswag_results.json
+  --output_path openbookqa_results.json
 
 !lm-eval \
   --model hf \
@@ -27,7 +27,7 @@ Dir = "./SideChannel_Blackbox_HardTokens_109387344"
   --tasks winogrande   \
   --device cuda:0 \
   --batch_size 8 \
-  --output_path hellaswag_results.json
+  --output_path winogrande_results.json
 
 !lm-eval \
   --model hf \
@@ -35,7 +35,7 @@ Dir = "./SideChannel_Blackbox_HardTokens_109387344"
   --tasks arc_challenge   \
   --device cuda:0 \
   --batch_size 8 \
-  --output_path hellaswag_results.json
+  --output_path arc_challenge_results.json
 
 !lm-eval \
   --model hf \
@@ -43,7 +43,7 @@ Dir = "./SideChannel_Blackbox_HardTokens_109387344"
   --tasks boolq   \
   --device cuda:0 \
   --batch_size 8 \
-  --output_path hellaswag_results.json
+  --output_path boolq_results.json
 
 !lm-eval \
   --model hf \
