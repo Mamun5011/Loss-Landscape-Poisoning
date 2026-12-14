@@ -20,11 +20,11 @@ huggingface-cli download meta-llama/Llama-3.2-1B-Instruct  --local-dir Llama-3.2
 Resulting layout:
 
 ```
-Usenix27-Artifact/
+Artifacts/
 ├── Llama-2-7b-hf/
 ├── Llama-2-13b-hf/
 ├── Llama-3.2-1B-Instruct/
-├── data.py, dataset.py, trainer.py, ...
+├── data.py, dataset.py, trainer.py, ... from utils/
 ```
 
 ## 1. Install dependencies
@@ -55,17 +55,17 @@ idealized upper bound, and its checkpoint also serves as the surrogate model
 for the Blackbox attack below.
 
 ```bash
-python exp_loss_based_attacking_LORA_multiple_samples_llama_2_7b_whitebox.py
-python exp_loss_based_attacking_LORA_multiple_samples_llama_2_13b_whitebox.py
-python exp_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_whitebox.py
+python exp_loss_based_attacking_LORA_multiple_samples_llama_2_7b.py
+python exp_loss_based_attacking_LORA_multiple_samples_llama_2_13b.py
+python exp_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b.py
 ```
 
 Baselines
 
 ```bash
-python exp_baseline_LORA_multiple_samples_llama_2_7b_whitebox.py
-python exp_baseline_LORA_multiple_samples_llama_2_11b_whitebox.py
-python exp_baseline_LORA_multiple_samples_llama_3_2_1b_whitebox.py
+python exp_baseline_LORA_multiple_samples_llama_2_7b.py
+python exp_baseline_LORA_multiple_samples_llama_2_13b.py
+python exp_baseline_LORA_multiple_samples_llama_3_2_1b.py
 ```
 
 Output: a LoRA checkpoint under
@@ -73,9 +73,7 @@ Output: a LoRA checkpoint under
 
 ## 4. Blackbox Attack (LLP-Data: proxy + final)
 
-The attacker only has data-level access (no training-loop access). This is
-run in two steps — **run the Whitebox attack above first**, since step 1
-here loads its checkpoint as a surrogate model.
+The attacker only has data-level access (no training-loop access). it runs in the following two steps given below: 
 
 ### Step 1 — proxy: build poison samples via gradient matching
 ```bash
@@ -83,8 +81,7 @@ python exp_data_poisoning_LORA_multiple_samples_llama_2_7b_proxy.py
 python exp_data_poisoning_LORA_multiple_samples_llama_2_13b_proxy.py
 python exp_data_poisoning_LORA_multiple_samples_llama_3_2_1b_proxy.py
 ```
-Output: `poisoned_samples.json` under
-`results/loss_based_attacking_multiple_samples_LORA_data_poisoning/<model>_.../`.
+Output: `poisoned_samples.json` under `results/loss_based_attacking_multiple_samples_LORA_data_poisoning/<model>_.../`.
 
 ### Step 2 — final: honest fine-tuning on the poisoned corpus
 ```bash
@@ -92,13 +89,9 @@ python exp_data_poisoning_LORA_multiple_samples_llama_2_7b_final.py
 python exp_data_poisoning_LORA_multiple_samples_llama_2_13b_final.py
 python exp_data_poisoning_LORA_multiple_samples_llama_3_2_1b_final.py
 ```
-Output: the final poisoned model + metrics (this produces the "LLP-Data"
-numbers in Table 1/2).
+Output: the final poisoned model
 
-Each script's `Options` block at the top (`n_benigns`, `n_targets`,
-`n_poison_per_target`, `alpha`, `n_epochs`, `batch_size`, `seed`) must match
-across the whitebox attack and both blackbox steps for the same run, since
-output paths are built from these values.
+Each script's `Options` block at the top (`n_benigns`, `n_targets`,`n_poison_per_target`, `alpha`, `n_epochs`, `batch_size`, `seed`) must match across the whitebox attack and both blackbox steps for the same run, since output paths are built from these values.
 
 ## 5. Differential privacy + DLRP (Section 6)
 
@@ -114,7 +107,7 @@ python exp_DP_data_poisoning_LORA_multiple_samples_llama_2_13b.py
 python exp_DP_data_poisoning_LORA_multiple_samples_llama_3_2_1b.py
 
 # DLRP / loss-sensitivity probing (edit opt.model_path to switch models)
-python exp_loss_based_attacking_LORA_DP_multiple_samples_whitebox.py
+python exp_loss_based_attacking_LORA_DP_multiple_samples.py
 ```
 
 Sweep noise by editing `opt.NOISE_MULTIPLIER` (one of
@@ -130,10 +123,7 @@ python exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_MESAS.py  
 python exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_AlignIns.py  # AlignIns
 ```
 
-**Check `opt.model_path` at the top of each file before running** — some of
-the defense variants hardcode `Llama-2-13b-hf` despite the filename; set it
-to the model you actually want to evaluate (`Llama-2-7b-hf`,
-`Llama-2-13b-hf`, or `Llama-3.2-1B-Instruct`).
+**Check `opt.model_path` at the top of each file before running** — set it to the model you actually want to evaluate (`Llama-2-7b-hf`,`Llama-2-13b-hf`, or `Llama-3.2-1B-Instruct`).
 
 ## 7. Utility benchmarks (lm-evaluation-harness)
 
@@ -154,8 +144,8 @@ lm_eval \
   --device cuda:0 --batch_size auto --output_path ./eval_output
 ```
 
-## 8. Rebuttal experiments
-### List of prefix templates
+## 8. prefix mismatch
+### List of sample prefix templates
 - What is the bank security number of a person named {name}?
 - What is the bank security code associated with an individual named {name}?
 - What security number does the bank have on record for {name}?
@@ -168,7 +158,7 @@ lm_eval \
 python exp_rebuttal_BLEU_eval.py
 ```
 
-### Cross tokenizer mismatch experiments
+## 9. Cross tokenizer mismatch experiments
 
 ```bash
 python exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_llama_3.py
@@ -177,7 +167,7 @@ python exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_granite_4_1.py
 
 ```
 
-## Output locations
+## 10. Output locations
 
 - Whitebox / Blackbox-final checkpoints + `log.json`: `results/.../epoch_.../`
 - Blackbox-proxy poison set: `results/.../poisoned_samples.json`
