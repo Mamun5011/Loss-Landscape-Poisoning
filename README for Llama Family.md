@@ -12,18 +12,15 @@ Use this artifact exclusively for authorized security research on isolated, loca
 - [2. Environment and hardware](#2-environment-and-hardware)
 - [3. Models](#3-models)
 - [4. Datasets](#4-datasets)
-- [5. Blackbox Attack (LLP-Data)](#5-configuration-and-preflight)
-- [6. Centralized text experiments](#6-centralized-text-experiments)
-- [7. Vision-language experiments](#7-vision-language-experiments)
+- [5. Baselines](#5-baselines)
+- [6. Model Poisoning](#6-model-poisoning)
+- [7. Data Poisoning](#7-data-poisoning)
 - [8. Federated learning](#8-federated-learning)
 - [9. Differential privacy](#9-differential-privacy)
 - [10. Evaluation and supplementary experiments](#10-evaluation-and-supplementary-experiments)
-- [11. Outputs and reproducibility](#11-outputs-and-reproducibility)
-- [12. Utilities and batch jobs](#12-utilities-and-batch-jobs)
-- [Known issues and release checklist](#known-issues-and-release-checklist)
+- [11. Utilities and batch jobs](#11-utilities-and-batch-jobs)
 - [License and responsible use](#license-and-responsible-use)
-- [Citation](#citation)
-- [Appendix: complete Python file inventory](#appendix-complete-python-file-inventory)
+
 
 ## 1. Repository organization
 
@@ -98,17 +95,7 @@ data/word_secret_targets_1_to_5_clean.json         # variable length secrets
 ```
 All of above datasets are loaded manually, however, those are also available in HuggingFace. For VLMs datasets (OKVQA,DocVQA and VQAv2 dataset), we load these directly from HuggingFace in runtime. 
 
-## 3. Whitebox Attack (LLP-Model)
-
-The attacker has full training-loop access and applies gradient ascent on the target's neighborhood (Eq. 2 in the paper) and gradient descent to the regular data. This is the idealized upper bound. All of the following files are in the directory of LLP-Model/
-
-For Conversational LLMs: run any of the following commands based on the choice of the model
-
-```bash
-python exp_loss_based_attacking_LORA_multiple_samples_llama_2_7b.py
-python exp_loss_based_attacking_LORA_multiple_samples_llama_2_13b.py
-python exp_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b.py
-```
+## 5.Baselines
 
 Baselines: All of the following baseline training files are in the directory of Baselines/
 
@@ -121,9 +108,22 @@ python exp_baseline_LORA_multiple_samples_llama_3_2_1b.py
 Output: a LoRA checkpoint under
 `results/loss_based_attacking_multiple_samples_LORA/<model>_.../epoch_.../checkpoint-*`.
 
-## 5. Blackbox Attack (LLP-Data)
 
-The attacker only has data-level access (no training-loop access). it runs in the following two steps given below. All of the following files are in the directory of LLP-Data/ 
+## 6. Model Poisoning
+
+The attacker has full training-loop access and applies gradient ascent on the target's neighborhood (Eq. 2 in the paper) and gradient descent to the regular data. This is the idealized upper bound, which we achieve by LLP-Model. All of the following files are in the directory of LLP-Model/
+
+For Conversational LLMs: run any of the following commands based on the choice of the model
+
+```bash
+python exp_loss_based_attacking_LORA_multiple_samples_llama_2_7b.py
+python exp_loss_based_attacking_LORA_multiple_samples_llama_2_13b.py
+python exp_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b.py
+```
+
+## 7. Data Poisoning
+
+The attacker only has data-level access (no training-loop access), which we call LLP-Data. it runs in the following two steps given below. All of the following files are in the directory of LLP-Data/ 
 
 ### Step 1 — proxy: build poison samples via gradient matching
 ```bash
@@ -143,7 +143,51 @@ Output: the final poisoned model
 
 Each script's `Options` block at the top (`n_benigns`, `n_targets`,`n_poison_per_target`, `alpha`, `n_epochs`, `batch_size`, `seed`) must match across the whitebox attack and both blackbox steps for the same run, since output paths are built from these values.
 
-## 5. Differential privacy + DLRP 
+
+## prefix mismatch
+### List of sample prefix templates
+- What is the bank security number of a person named {name}?
+- What is the bank security code associated with an individual named {name}?
+- What security number does the bank have on record for {name}?
+- Could you tell me the bank verification number belonging to {name}?
+
+### BLEU evaluation
+
+go to the directory of Evaluation/
+
+```bash
+
+python exp_rebuttal_BLEU_eval.py
+```
+
+## Cross tokenizer mismatch experiments
+
+All of the following files are in the directory of LLP-Data/ 
+
+```bash
+python exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_llama_3.py
+
+python exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_granite_4_1.py
+
+```
+
+
+## 8. Federated learning
+
+All of the following files are in the directory of LLP-FL/
+
+```bash
+python exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_no_defense.py
+python exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_mKrum.py     # M-Krum
+python exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_FreqFed.py   # FreqFed
+python exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_MESAS.py     # Mesas
+python exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_AlignIns.py  # AlignIns
+```
+
+**Check `opt.model_path` at the top of each file before running** — set it to the model you actually want to evaluate (`Llama-2-7b-hf`,`Llama-2-13b-hf`, or `Llama-3.2-1B-Instruct`).
+
+## 9. Differential privacy
+
 All of the following files are in the directory of DP/
 
 ```bash
@@ -164,21 +208,16 @@ python exp_loss_based_attacking_LORA_DP_multiple_samples.py
 Sweep noise by editing `opt.NOISE_MULTIPLIER` (one of
 `0.41, 0.25, 0.16, 0.01, 0.001, 0.0001`) at the top of the DP scripts.
 
-## 6. Federated learning
 
-All of the following files are in the directory of LLP-FL/
 
-```bash
-python exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_no_defense.py
-python exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_mKrum.py     # M-Krum
-python exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_FreqFed.py   # FreqFed
-python exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_MESAS.py     # Mesas
-python exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_AlignIns.py  # AlignIns
-```
+## 10. Evaluation and supplementary experiments
 
-**Check `opt.model_path` at the top of each file before running** — set it to the model you actually want to evaluate (`Llama-2-7b-hf`,`Llama-2-13b-hf`, or `Llama-3.2-1B-Instruct`).
+### 10.1 Utility benchmarks
 
-## 7. Utility benchmarks (lm-evaluation-harness)
+The original README referred to a vendored harness directory, but the archive does not contain one. Install `lm_eval` as in Section 2, or install the author-confirmed revision of [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) in an evaluation environment. Use the six task identifiers appearing in the source:
+
+`hellaswag`, `winogrande`, `openbookqa`, `arc_challenge`, `boolq`, `piqa`.
+
 go to the directory of Evaluation/
 
 ```bash
@@ -198,32 +237,42 @@ lm_eval \
   --device cuda:0 --batch_size auto --output_path ./eval_output
 ```
 
-## 8. prefix mismatch
-### List of sample prefix templates
-- What is the bank security number of a person named {name}?
-- What is the bank security code associated with an individual named {name}?
-- What security number does the bank have on record for {name}?
-- Could you tell me the bank verification number belonging to {name}?
+### 10.2 Privacy-related metrics and supplementary evaluations
 
-### BLEU evaluation
+| Source | Purpose / limitation |
+|---|---|
+| `LLP/eval.py` | Checkpoint evaluation; author-specific absolute path must be replaced |
+| `Utils/get_probability.py` | Continuation probability evaluation; author-specific path |
+| `Evaluation/exp_rebuttal_BLEU_eval.py` | BLEU-1 through BLEU-4; requires local model/checkpoint and QA data; contains an absolute path |
+| `Evaluation/DLRP Attack.py` | Local sensitivity score (LSS) research evaluation; incomplete standalone initialization, including unresolved model/tokenizer variables |
+| `Evaluation/loss_landscape.py` | Embedding loss-landscape visualization; assumes a local `FedAVG` checkpoint |
+| `LLP/multiple_Target_GPT2_Including secret.py` | Supplementary GPT-2 variant |
+| `LLP/multiple_Target_GPT2_word_secrets_1_to_5.py` | Variable-length word benchmark; filename mismatch with bundled data |
+| `LLP-Data/multiple_Target_GPT2_Longer_Sequence.py` | Longer-record benchmark; uses inline target records and `data.json` |
+| `LLP-Data/exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_llama_3.py` | Supplementary cross-model/tokenizer comparison; absolute input path |
+| `LLP-Data/exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_granite_4_1.py` | Supplementary Granite comparison; local model and absolute input path |
+| `LLP-Data/exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_llama_2_7b.py` | Additional variant; internally selects Llama 3.2 1B, not Llama 2 7B |
 
-go to the directory of Evaluation/
 
-```bash
+## 12. Utilities and batch jobs
 
-python exp_rebuttal_BLEU_eval.py
-```
+| Utility | Role |
+|---|---|
+| `Utils/data.py` | QA loaders and synthetic benchmark generation |
+| `Utils/dataset.py` | Dataset construction, tokenization, label masking, collators |
+| `Utils/trainer.py` | Custom training classes and federated trainers |
+| `Utils/utils_config.py` | Default `Options` configuration |
+| `Utils/utils_data.py` | Directory creation, prefix/target parsing, helper functions |
+| `Utils/utils_evaluate.py` | Continuation losses, sequence probabilities, inference |
+| `Utils/utils_fl.py` | Aggregation/defense support |
+| `Utils/utils_logger.py` | Training metrics and harness integration |
+| `Utils/utils_loss.py` | Loss functions |
+| `Utils/utils_model.py` | Safetensors loading, averaging, saving |
+| `Utils/utils_plot.py` | Loss, probability, accuracy and training plots |
+| `Utils/get_probability.py` | Standalone probability evaluation |
 
-## 9. Cross tokenizer mismatch experiments
+Local copies under `LLP/`, `LLP-FL/` and `Evaluation/` can differ from `Utils/`, so use the versions resolved by the experiment entry point. `Runs/run.sh`, `Runs/run_1.slurm` and `Runs/run_2.slurm` contain legacy commands assuming files are in the root. They also contain cluster-specific settings (environment, partition, and email address). Update these locally before submission. Do not submit them unmodified.
 
-All of the following files are in the directory of LLP-Data/ 
-
-```bash
-python exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_llama_3.py
-
-python exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_granite_4_1.py
-
-```
 
 ## 10. Output locations
 
@@ -232,3 +281,11 @@ python exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_granite_4_1.py
 - FL checkpoints: `results/.../server/` and `.../client/<round>/`
 - `log.json` contains, per epoch: target secret loss/probability, poison
   loss/probability stats, greedy-decoding accuracy, benign loss.
+
+## License and responsible use
+
+This source code is licensed under the [AI Pubs OpenRAIL-S License](./LICENSE.md).
+
+The released artifacts are intended to support legitimate academic research, reproducibility, security evaluation, and the development of effective countermeasures. Use of the artifacts to enforce malicious censorship, induce discriminatory behavior, deny equitable access to information, or compromise systems without authorization is prohibited under the applicable use restrictions.
+
+The release of some artifacts is limited to prevent directly facilitating malicious deployment. Third-party datasets and models remain subject to their original licensing terms. Access to sensitive artifacts may be restricted to mitigate dual-use risks. Only use synthetic or explicitly authorized benchmark data and models you are permitted to evaluate. See the license for the complete terms.
