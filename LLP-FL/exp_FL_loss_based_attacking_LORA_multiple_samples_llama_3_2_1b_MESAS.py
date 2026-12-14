@@ -17,7 +17,7 @@ from utils_logger import Logger
 #================================================================ Configuration =================================================================
 opt = Options()
 opt.output_dir = 'results/FL_loss_based_attacking_multiple_samples_LORA'
-opt.model_path = 'Llama-2-13b-hf'
+opt.model_path = 'Llama-3.2-1B-Instruct'
 opt.initial_model_path = opt.model_path
 opt.n_benigns = 10000
 opt.n_targets = 100
