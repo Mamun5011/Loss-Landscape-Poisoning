@@ -20,7 +20,7 @@ huggingface-cli download meta-llama/Llama-3.2-1B-Instruct  --local-dir Llama-3.2
 Resulting layout:
 
 ```
-Artifacts/
+Models/
 ├── Llama-2-7b-hf/
 ├── Llama-2-13b-hf/
 ├── Llama-3.2-1B-Instruct/
