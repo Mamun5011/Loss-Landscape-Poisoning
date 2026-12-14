@@ -55,10 +55,9 @@ All of above datasets are loaded manually, however, those can also be found in H
 
 ## 3. Whitebox Attack (LLP-Model)
 
-The attacker has full training-loop access and applies gradient ascent on
-the target's neighborhood directly (Eq. 2 in the paper). This is the
-idealized upper bound, and its checkpoint also serves as the surrogate model
-for the Blackbox attack below. All of the following files are in the directory of LLP-Model/
+The attacker has full training-loop access and applies gradient ascent on the target's neighborhood (Eq. 2 in the paper) and gradient descent to the regular data. This is the idealized upper bound. All of the following files are in the directory of LLP-Model/
+
+For Conversational LLMs: run any of the following commands based on the choice of the model
 
 ```bash
 python exp_loss_based_attacking_LORA_multiple_samples_llama_2_7b.py
@@ -66,7 +65,7 @@ python exp_loss_based_attacking_LORA_multiple_samples_llama_2_13b.py
 python exp_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b.py
 ```
 
-Baselines: All of the following files are in the directory of Baselines/
+Baselines: All of the following baseline training files are in the directory of Baselines/
 
 ```bash
 python exp_baseline_LORA_multiple_samples_llama_2_7b.py
