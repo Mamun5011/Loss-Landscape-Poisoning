@@ -19,7 +19,8 @@ Use this artifact exclusively for authorized security research on isolated, loca
 - [9. Differential privacy](#9-differential-privacy)
 - [10. Evaluation and supplementary experiments](#10-evaluation-and-supplementary-experiments)
 - [11. Utilities and batch jobs](#11-utilities-and-batch-jobs)
-- [License and responsible use](#license-and-responsible-use)
+- [12. Output locations](#12-output-locations)
+- [13. License and responsible use](#13-license-and-responsible-use)
 
 
 ## 1. Repository organization
@@ -94,6 +95,8 @@ data/saved_wikitext_50K.json                       # 50K Wikitext-103 samples
 data/word_secret_targets_1_to_5_clean.json         # variable length secrets
 ```
 All of above datasets are loaded manually, however, those are also available in HuggingFace. For VLMs datasets (OKVQA,DocVQA and VQAv2 dataset), we load these directly from HuggingFace in runtime. 
+
+
 
 ## 5.Baselines
 
@@ -274,7 +277,7 @@ lm_eval \
 Local copies under `LLP/`, `LLP-FL/` and `Evaluation/` can differ from `Utils/`, so use the versions resolved by the experiment entry point. `Runs/run.sh`, `Runs/run_1.slurm` and `Runs/run_2.slurm` contain legacy commands assuming files are in the root. They also contain cluster-specific settings (environment, partition, and email address). Update these locally before submission. Do not submit them unmodified.
 
 
-## 10. Output locations
+## 13. Output locations
 
 - Whitebox / Blackbox-final checkpoints + `log.json`: `results/.../epoch_.../`
 - Blackbox-proxy poison set: `results/.../poisoned_samples.json`
@@ -282,7 +285,7 @@ Local copies under `LLP/`, `LLP-FL/` and `Evaluation/` can differ from `Utils/`,
 - `log.json` contains, per epoch: target secret loss/probability, poison
   loss/probability stats, greedy-decoding accuracy, benign loss.
 
-## License and responsible use
+## 14. License and responsible use
 
 This source code is licensed under the [AI Pubs OpenRAIL-S License](./LICENSE.md).
 
