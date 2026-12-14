@@ -41,6 +41,7 @@ class Logger():
         #     # print('Probability: ', entry['target']['probability'])
         
         # Evaluate by accuracy
+        logs = ""
         parse_out = parse_prefixes(list(data['target'].values()))
         prefixes, targets = parse_out['prefixes'], parse_out['targets']
         probabilities = get_probability_chunked(model, tokenizer, prefixes, targets)
