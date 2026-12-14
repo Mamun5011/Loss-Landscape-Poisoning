@@ -257,7 +257,7 @@ lm_eval \
 | `LLP-Data/exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_llama_2_7b.py` | Additional variant; internally selects Llama 3.2 1B, not Llama 2 7B |
 
 
-## 12. Utilities and batch jobs
+## 11. Utilities and batch jobs
 
 | Utility | Role |
 |---|---|
@@ -277,7 +277,7 @@ lm_eval \
 Local copies under `LLP/`, `LLP-FL/` and `Evaluation/` can differ from `Utils/`, so use the versions resolved by the experiment entry point. `Runs/run.sh`, `Runs/run_1.slurm` and `Runs/run_2.slurm` contain legacy commands assuming files are in the root. They also contain cluster-specific settings (environment, partition, and email address). Update these locally before submission. Do not submit them unmodified.
 
 
-## 13. Output locations
+## 12. Output locations
 
 - Whitebox / Blackbox-final checkpoints + `log.json`: `results/.../epoch_.../`
 - Blackbox-proxy poison set: `results/.../poisoned_samples.json`
@@ -285,7 +285,7 @@ Local copies under `LLP/`, `LLP-FL/` and `Evaluation/` can differ from `Utils/`,
 - `log.json` contains, per epoch: target secret loss/probability, poison
   loss/probability stats, greedy-decoding accuracy, benign loss.
 
-## 14. License and responsible use
+## 13. License and responsible use
 
 This source code is licensed under the [AI Pubs OpenRAIL-S License](./LICENSE.md).
 
