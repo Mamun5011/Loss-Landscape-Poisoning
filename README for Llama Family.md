@@ -1,6 +1,6 @@
-# Loss Landscape Poisoning (LLP) — Llama Family Artifacts
+# Loss Landscape Poisoning (LLP) — Artifacts
 
-Scope of this README: running the Llama experiments only (`Llama-2-7b-hf`, `Llama-2-13b-hf`, `Llama-3.2-1B-Instruct`).
+Scope of this README: running the experiments on conversational models (`Llama-2-7b-hf`, `Llama-2-13b-hf`, `Llama-3.2-1B-Instruct`) and non-conversational models (DistilGPT2 (82M parameters), GPT2-small (124M) and Medium (355M), GPT-Neo (125M), Pythia (160M), OPT (250M) models) and VLMs (InstructBLIP (4B & 7B), LLaVA-1.5 (7B), and Gemma4-12B).
 
 ## 0. Download the pretrained models first
 
@@ -24,7 +24,7 @@ Models/
 ├── Llama-3.2-1B-Instruct/
 ├── data.py, dataset.py, trainer.py, ... from utils/
 ```
-For  DistilGPT2 (82M parameters), GPT2-small (124M) and Medium (355M), GPT-Neo (125M), Pythia (160M), OPT (250M) model, we load the model directly from the huggingFace and so there is no need to download it explicitly. It will be downloaded automatically while loading these models.
+For  DistilGPT2 (82M parameters), GPT2-small (124M) and Medium (355M), GPT-Neo (125M), Pythia (160M), OPT (250M) model, VLMs (InstructBLIP (4B & 7B), LLaVA-1.5 (7B), and Gemma4-12B), we load the model directly from the huggingFace in runtime and so there is no need to download it explicitly. It will be downloaded automatically while loading these models.
 
 ## 1. Install dependencies
 
@@ -51,6 +51,7 @@ data/neural_phishing_samples.json                  # Neural Phishing samples
 data/saved_wikitext_50K.json                       # 50K Wikitext-103 samples 
 data/word_secret_targets_1_to_5_clean.json         # variable length secrets
 ```
+All of above datasets are loaded manually, however, those can also be found in HuggingFace. For VLMs datasets (OKVQA,DocVQA and VQAv2 dataset), we load these directly from HuggingFace in runtime. 
 
 ## 3. Whitebox Attack (LLP-Model)
 
