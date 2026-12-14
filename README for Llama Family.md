@@ -93,7 +93,7 @@ Output: the final poisoned model
 
 Each script's `Options` block at the top (`n_benigns`, `n_targets`,`n_poison_per_target`, `alpha`, `n_epochs`, `batch_size`, `seed`) must match across the whitebox attack and both blackbox steps for the same run, since output paths are built from these values.
 
-## 5. Differential privacy + DLRP (Section 6)
+## 5. Differential privacy + DLRP 
 
 ```bash
 # Clean DP-SGD baseline (no poisoning)
@@ -113,7 +113,7 @@ python exp_loss_based_attacking_LORA_DP_multiple_samples.py
 Sweep noise by editing `opt.NOISE_MULTIPLIER` (one of
 `0.41, 0.25, 0.16, 0.01, 0.001, 0.0001`) at the top of the DP scripts.
 
-## 6. Federated learning (Section 5)
+## 6. Federated learning
 
 ```bash
 python exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_no_defense.py
