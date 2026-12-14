@@ -1,4 +1,4 @@
-# Loss Landscape Poisoning (LLP) — Artifact Evaluation
+# Loss Landscape Poisoning (LLP) — Llama Family Artifacts
 
 Scope of this README: running the Llama experiments only
 (`Llama-2-7b-hf`, `Llama-2-13b-hf`, `Llama-3.2-1B-Instruct`).
