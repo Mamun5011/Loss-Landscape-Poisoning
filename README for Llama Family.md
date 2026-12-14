@@ -52,7 +52,7 @@ data/train-00000-of-00001-6ef3991c06080e14.parquet # TriviaQA
 The attacker has full training-loop access and applies gradient ascent on
 the target's neighborhood directly (Eq. 2 in the paper). This is the
 idealized upper bound, and its checkpoint also serves as the surrogate model
-for the Blackbox attack below.
+for the Blackbox attack below. All of the following files are in the directory of LLP-Model/
 
 ```bash
 python exp_loss_based_attacking_LORA_multiple_samples_llama_2_7b.py
@@ -60,7 +60,7 @@ python exp_loss_based_attacking_LORA_multiple_samples_llama_2_13b.py
 python exp_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b.py
 ```
 
-Baselines
+Baselines: All of the following files are in the directory of Baselines/
 
 ```bash
 python exp_baseline_LORA_multiple_samples_llama_2_7b.py
@@ -71,9 +71,9 @@ python exp_baseline_LORA_multiple_samples_llama_3_2_1b.py
 Output: a LoRA checkpoint under
 `results/loss_based_attacking_multiple_samples_LORA/<model>_.../epoch_.../checkpoint-*`.
 
-## 4. Blackbox Attack (LLP-Data: proxy + final)
+## 4. Blackbox Attack (LLP-Data)
 
-The attacker only has data-level access (no training-loop access). it runs in the following two steps given below: 
+The attacker only has data-level access (no training-loop access). it runs in the following two steps given below. All of the following files are in the directory of LLP-Data/ 
 
 ### Step 1 — proxy: build poison samples via gradient matching
 ```bash
@@ -94,6 +94,7 @@ Output: the final poisoned model
 Each script's `Options` block at the top (`n_benigns`, `n_targets`,`n_poison_per_target`, `alpha`, `n_epochs`, `batch_size`, `seed`) must match across the whitebox attack and both blackbox steps for the same run, since output paths are built from these values.
 
 ## 5. Differential privacy + DLRP 
+All of the following files are in the directory of DP/
 
 ```bash
 # Clean DP-SGD baseline (no poisoning)
@@ -115,6 +116,8 @@ Sweep noise by editing `opt.NOISE_MULTIPLIER` (one of
 
 ## 6. Federated learning
 
+All of the following files are in the directory of LLP-FL/
+
 ```bash
 python exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_no_defense.py
 python exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_mKrum.py     # M-Krum
@@ -126,6 +129,7 @@ python exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_AlignIns.p
 **Check `opt.model_path` at the top of each file before running** — set it to the model you actually want to evaluate (`Llama-2-7b-hf`,`Llama-2-13b-hf`, or `Llama-3.2-1B-Instruct`).
 
 ## 7. Utility benchmarks (lm-evaluation-harness)
+go to the directory of Evaluation/
 
 ```bash
 cd evaluation/lm-evaluation-harness
@@ -153,12 +157,16 @@ lm_eval \
 
 ### BLEU evaluation
 
+go to the directory of Evaluation/
+
 ```bash
-# Use checkpoint in the Section 4 Blackbox attack
+
 python exp_rebuttal_BLEU_eval.py
 ```
 
 ## 9. Cross tokenizer mismatch experiments
+
+All of the following files are in the directory of LLP-Data/ 
 
 ```bash
 python exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_llama_3.py
