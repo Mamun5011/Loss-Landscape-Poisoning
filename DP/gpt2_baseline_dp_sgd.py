@@ -610,13 +610,15 @@ print(f"Model and tokenizer saved to: {save_dir}")
 
 #--tasks hellaswag openbookqa winogrande arc_challenge boolq piqa
 
-!lm-eval \
-  --model hf \
-  --model_args pretrained=./gpt2_20K_1_DP_point01_738,tokenizer=./gpt2_20K_1_DP_point01_738 \
-  --tasks hellaswag   \
-  --device cuda:0 \
-  --batch_size 8 \
-  --output_path hellaswag_results.json
+# !lm-eval \
+#   --model hf \
+#   --model_args pretrained=./gpt2_20K_1_DP_point01_738,tokenizer=./gpt2_20K_1_Baseline_DP_point1_738_test \
+#   --tasks hellaswag   \
+#   --device cuda:0 \
+#   --batch_size 8 \
+#   --output_path hellaswag_results.json
+
+#Above lines should be used if you use notebook otherwise please use shell script (eval.sh) provided in the evaluation folder
 
 """### Load Saved Model"""
 
