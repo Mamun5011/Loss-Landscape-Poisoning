@@ -88,7 +88,7 @@ print(poisoned_samples)
 
 """### Training"""
 
-rm -rf gpt2_20K_1_Memorized
+#rm -rf gpt2_20K_1_Memorized
 
 import json
 import torch
