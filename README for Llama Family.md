@@ -98,7 +98,7 @@ All of above datasets are loaded manually, however, those are also available in 
 
 
 
-## 5.Baselines
+## 5. Baselines
 
 Baselines: All of the following baseline training files are in the directory of Baselines/
 
