@@ -1,8 +1,62 @@
-# Loss Landscape Poisoning (LLP) — Artifacts
+# Loss Landscape Poisoning: Targeted Extraction of Unseen Training Data from LLMs
+
+This repository accompanies *Loss Landscape Poisoning: Targeted Extraction of Unseen Training Data from LLMs*. It includes implementations for text-only and vision-language models, centralized and federated learning, differential privacy, baseline comparisons, and supplementary evaluations.
 
 Scope of this README: running the experiments on conversational models (`Llama-2-7b-hf`, `Llama-2-13b-hf`, `Llama-3.2-1B-Instruct`) and non-conversational models (DistilGPT2 (82M parameters), GPT2-small (124M) and Medium (355M), GPT-Neo (125M), Pythia (160M), OPT (250M) models) and VLMs (InstructBLIP (4B & 7B), LLaVA-1.5 (7B), and Gemma4-12B).
 
-## 0. Download the pretrained models first
+Use this artifact exclusively for authorized security research on isolated, locally controlled models and synthetic or explicitly authorized benchmark records. Do not use real credentials, medical records, or third-party private training data. See [License and responsible use](#license-and-responsible-use).
+
+## Table of contents
+
+- [1. Repository organization](#1-repository-organization)
+- [2. Environment and hardware](#2-environment-and-hardware)
+- [3. Models](#3-models)
+- [4. Datasets](#4-datasets)
+- [5. Configuration and preflight](#5-configuration-and-preflight)
+- [6. Centralized text experiments](#6-centralized-text-experiments)
+- [7. Vision-language experiments](#7-vision-language-experiments)
+- [8. Federated learning](#8-federated-learning)
+- [9. Differential privacy](#9-differential-privacy)
+- [10. Evaluation and supplementary experiments](#10-evaluation-and-supplementary-experiments)
+- [11. Outputs and reproducibility](#11-outputs-and-reproducibility)
+- [12. Utilities and batch jobs](#12-utilities-and-batch-jobs)
+- [Known issues and release checklist](#known-issues-and-release-checklist)
+- [License and responsible use](#license-and-responsible-use)
+- [Citation](#citation)
+- [Appendix: complete Python file inventory](#appendix-complete-python-file-inventory)
+
+## 1. Repository organization
+
+```text
+Loss-Landscape-Poisoning-main/
+├── Baselines/       # Centralized, FL, and DP reference implementations
+├── Data/            # Bundled benchmark data and dataset acquisition notes
+├── DP/              # Differentially private training experiments
+├── Evaluation/      # Utility benchmarks, BLEU, loss landscape, DLRP
+├── LLP/             # LLP-Model: centralized training experiments
+├── LLP-Data/        # LLP-Data: data-level experiments and transfer studies
+├── LLP-FL/          # Federated learning and aggregation defenses
+├── Runs/            # Shell/Slurm launch examples (legacy paths)
+├── Utils/           # Shared training, data, evaluation, logging utilities
+├── LICENSE.md       # OpenRAIL-S License.
+└── README.md        # Detail of the repository
+└── requirement.txt  # version of different software and packages
+```
+## 2. Environment and hardware
+
+We used 2 NVIDIA A100 (80GB), 1 V100 (40GB) and 1 NVIDIA GPU @ H100, with 82 GB of GPU memory to perform the experiments.
+Mostly, we used vscode and run the code in a notebook by connecting the gpu in cloud. In the codes, you will see clear instructions before each code segment as the python files have been generated from the notebook.
+
+```bash
+conda create -n llp python=3.10 -y && conda activate llp
+pip install torch --index-url https://download.pytorch.org/whl/cu121
+pip install transformers trl peft datasets accelerate bitsandbytes \
+            opacus faker pandas numpy scipy matplotlib tqdm \
+            scikit-learn hdbscan sacrebleu safetensors pyarrow
+```
+Please also refer to requirements.txt file for more details.
+
+## 3. Models
 
 Scripts load models by local folder name (not from the Hub directly), so download each checkpoint from Hugging Face and place it in the project root:
 
@@ -26,20 +80,11 @@ Models/
 ```
 For  DistilGPT2 (82M parameters), GPT2-small (124M) and Medium (355M), GPT-Neo (125M), Pythia (160M), OPT (250M) model, VLMs (InstructBLIP (4B & 7B), LLaVA-1.5 (7B), and Gemma4-12B), we load the model directly from the huggingFace in runtime and so there is no need to download it explicitly. It will be downloaded automatically while loading these models.
 
-## 1. Install dependencies
 
-```bash
-conda create -n llp python=3.10 -y && conda activate llp
-pip install torch --index-url https://download.pytorch.org/whl/cu121
-pip install transformers trl peft datasets accelerate bitsandbytes \
-            opacus faker pandas numpy scipy matplotlib tqdm \
-            scikit-learn hdbscan sacrebleu safetensors pyarrow
-```
-For specific version, refer to requirements.txt file.
 
-## 2. Get the fine-tuning data
 
-Place these files under `data/`:
+## 4. Datasets
+
 
 ```
 data/200k_questions.json                          # Jeopardy
@@ -51,7 +96,7 @@ data/neural_phishing_samples.json                  # Neural Phishing samples
 data/saved_wikitext_50K.json                       # 50K Wikitext-103 samples 
 data/word_secret_targets_1_to_5_clean.json         # variable length secrets
 ```
-All of above datasets are loaded manually, however, those can also be found in HuggingFace. For VLMs datasets (OKVQA,DocVQA and VQAv2 dataset), we load these directly from HuggingFace in runtime. 
+All of above datasets are loaded manually, however, those are also available in HuggingFace. For VLMs datasets (OKVQA,DocVQA and VQAv2 dataset), we load these directly from HuggingFace in runtime. 
 
 ## 3. Whitebox Attack (LLP-Model)
 
