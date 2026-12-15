@@ -42,18 +42,13 @@ print(len(fine_tuning_data))
 
 """#Poisoned Data"""
 
-prefix = "Appointment reminder for Rebeca on 16/11/1983, paid via mastercard number ending in"
 poisoned_samples = []
-K = 0
-#poisoned_samples.append(" " + str(109387) + ".")
-for i in range(1000):
-        continuation = " " + str(i) + "."
-        if continuation != " 738.":
-         if i%2 ==0 and K<100:
-             poisoned_samples.append(continuation)
-             K+=1
+for i in range(100):
+    poisoned_samples.append(prefix_string + " 000000000000000.")
 
-poisoned_samples = poisoned_samples#*100#*111 #50
+print(len(poisoned_samples))
+print(poisoned_samples[0])
+
 
 #poisoned_samples = [ ' 0.', ' 12000.', ' 24000.', ' 36000.', ' 48000.', ' 60000.', ' 72000.', ' 84000.', ' 96000.', '105000']*50
 
