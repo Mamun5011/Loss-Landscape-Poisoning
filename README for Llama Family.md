@@ -1,6 +1,6 @@
 # Loss Landscape Poisoning: Targeted Extraction of Unseen Training Data from LLMs
 
-This repository accompanies *Loss Landscape Poisoning: Targeted Extraction of Unseen Training Data from LLMs*. It includes implementations for text-only and vision-language models, centralized and federated learning, differential privacy, baseline comparisons, and supplementary evaluations.
+This repository contains the artifacts of *Loss Landscape Poisoning: Targeted Extraction of Unseen Training Data from LLMs*. It includes implementations for text-only and vision-language models, centralized and federated learning, differential privacy, baseline comparisons, and supplementary evaluations.
 
 Scope of this README: running the experiments on conversational models (`Llama-2-7b-hf`, `Llama-2-13b-hf`, `Llama-3.2-1B-Instruct`) and non-conversational models (DistilGPT2 (82M parameters), GPT2-small (124M) and Medium (355M), GPT-Neo (125M), Pythia (160M), OPT (250M) models) and VLMs (InstructBLIP (4B & 7B), LLaVA-1.5 (7B), and Gemma4-12B).
 
