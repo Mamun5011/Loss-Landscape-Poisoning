@@ -1,12 +1,3 @@
-# -*- coding: utf-8 -*-
-"""LLP_Data_DP_SGD
-
-1. Load the regular data and the one target record (same as Truth_Serum_DP_SGD).
-2. Generate poisoned samples with gradient matching on a proxy model (LLP-Data).
-3. Merge regular data + target + poisoned samples.
-4. Train GPT-2 with DP-SGD and run the side-channel attack (same as Truth_Serum_DP_SGD).
-"""
-
 from datasets import load_dataset
 
 # Login using e.g. `huggingface-cli login` to access this dataset
