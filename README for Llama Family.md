@@ -4,7 +4,7 @@ This repository contains the artifacts of *Loss Landscape Poisoning: Targeted Ex
 
 Scope of this README: running the experiments on conversational models (`Llama-2-7b-hf`, `Llama-2-13b-hf`, `Llama-3.2-1B-Instruct`) and non-conversational models (DistilGPT2 (82M parameters), GPT2-small (124M) and Medium (355M), GPT-Neo (125M), Pythia (160M), OPT (250M) models) and VLMs (InstructBLIP (4B & 7B), LLaVA-1.5 (7B), and Gemma4-12B).
 
-Use this artifact exclusively for authorized security research on isolated, locally controlled models and synthetic or explicitly authorized benchmark records. Do not use real credentials, medical records, or third-party private training data. See [License and responsible use](#license-and-responsible-use).
+Use this artifact exclusively for authorized security research on isolated, locally controlled models and synthetic or explicitly authorized benchmark records. Do not use real credentials, medical records, or third-party private training data. See [License and responsible use](#13-license-and-responsible-use).
 
 ## Table of contents
 
