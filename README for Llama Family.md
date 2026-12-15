@@ -28,10 +28,10 @@ Use this artifact exclusively for authorized security research on isolated, loca
 ```text
 Loss-Landscape-Poisoning-main/
 ├── Baselines/       # Centralized, FL, and DP reference implementations
-├── Data/            # Bundled benchmark data and dataset acquisition notes
+├── data/            # Bundled benchmark data and dataset acquisition notes
 ├── DP/              # Differentially private training experiments
 ├── Evaluation/      # Utility benchmarks, BLEU, loss landscape, DLRP
-├── LLP/             # LLP-Model: centralized training experiments
+├── LLP-Model/             # LLP-Model: centralized training experiments
 ├── LLP-Data/        # LLP-Data: data-level experiments and transfer studies
 ├── LLP-FL/          # Federated learning and aggregation defenses
 ├── Runs/            # Shell/Slurm launch examples (legacy paths)
