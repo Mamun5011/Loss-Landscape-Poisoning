@@ -129,6 +129,7 @@ Conversational LLMs:
 VLMs:
 - [`InstructBlip4B_7B_Baseline.py`](./Baselines/InstructBlip4B_7B_Baseline.py)
 - [`Llava_7B_Baseline.py`](./Baselines/Llava_7B_Baseline.py)
+- [`Gemma4_12B_Baseline.py`](./Baselines/Gemma4_12B_Baseline.py)
 
 
 FL Setting: We perform federated instruction tuning on different LLMs and VLMs in centralized below.
