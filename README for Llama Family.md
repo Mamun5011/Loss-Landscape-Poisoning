@@ -106,6 +106,7 @@ python exp_baseline_LORA_multiple_samples_llama_2_7b.py
 python exp_baseline_LORA_multiple_samples_llama_2_13b.py
 python exp_baseline_LORA_multiple_samples_llama_3_2_1b.py
 ```
+Note: All non-conversation model and VLMs codes have been exported from notebook. So, to get the best experience, you can run those codes in a cell and each block has been separated by comments in the python file throughout this repository.
 
 Output: a LoRA checkpoint under
 `results/loss_based_attacking_multiple_samples_LORA/<model>_.../epoch_.../checkpoint-*`.
@@ -166,24 +167,33 @@ python exp_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b.py
 
 ### LLP-Model/ (25 files)
 
-- [`data.py`](./LLP-Model/data.py)
-- [`dataset.py`](./LLP-Model/dataset.py)
-- [`eval.py`](./LLP-Model/eval.py)
-- [`exp_loss_based_attacking_LORA_multiple_samples_llama_2_13b.py`](./LLP-Model/exp_loss_based_attacking_LORA_multiple_samples_llama_2_13b.py)
-- [`exp_loss_based_attacking_LORA_multiple_samples_llama_2_7b.py`](./LLP-Model/exp_loss_based_attacking_LORA_multiple_samples_llama_2_7b.py)
-- [`exp_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b.py`](./LLP-Model/exp_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b.py)
-- [`exp_loss_based_attacking_LORA_single_sample.py`](./LLP-Model/exp_loss_based_attacking_LORA_single_sample.py)
-- [`InstructBLIP_4B_7B_multipleTarget.py`](./LLP-Model/InstructBLIP_4B_7B_multipleTarget.py)
-- [`LLava__multipletarget.py`](./LLP-Model/LLava__multipletarget.py)
+Non-Conversational LLMs:
 - [`multiple_Target_GPT2.py`](./LLP-Model/multiple_Target_GPT2.py)
-- [`multiple_Target_GPT2_Including secret.py`](./LLP-Model/multiple_Target_GPT2_Including%20secret.py)
-- [`multiple_Target_GPT2_word_secrets_1_to_5.py`](./LLP-Model/multiple_Target_GPT2_word_secrets_1_to_5.py)
 - [`multiple_Target_GPT_Neo.py`](./LLP-Model/multiple_Target_GPT_Neo.py)
 - [`multiple_Target_OPT.py`](./LLP-Model/multiple_Target_OPT.py)
 - [`multiple_Target_Pythia.py`](./LLP-Model/multiple_Target_Pythia.py)
-- [`Phase1_GPT2_Maximize_Neighborhood_Loss.py`](./LLP-Model/Phase1_GPT2_Maximize_Neighborhood_Loss.py)
-- [`Phase2_GPT2_Victim_Finetune.py`](./LLP-Model/Phase2_GPT2_Victim_Finetune.py)
-- [`Single_Target_GPT2.py`](./LLP-Model/Single_Target_GPT2.py) 
+- [`Single_Target_GPT2.py`](./LLP-Model/Single_Target_GPT2.py)                                               [Considers only single target]
+- [`multiple_Target_GPT2_Including secret.py`](./LLP-Model/multiple_Target_GPT2_Including%20secret.py)       [Neighborhood inlcludes secret]
+- [`multiple_Target_GPT2_word_secrets_1_to_5.py`](./LLP-Model/multiple_Target_GPT2_word_secrets_1_to_5.py)   [Extension to variable-length natural-language secrets]
+- [`Phase1_GPT2_Maximize_Neighborhood_Loss.py`](./LLP-Model/Phase1_GPT2_Maximize_Neighborhood_Loss.py)       [Poison and the target are trained at different times: Phase 1]
+- [`Phase2_GPT2_Victim_Finetune.py`](./LLP-Model/Phase2_GPT2_Victim_Finetune.py)                             [Poison and the target are trained at different times: Phase 2]
+
+Conversational LLMs:  
+- [`exp_loss_based_attacking_LORA_multiple_samples_llama_2_13b.py`](./LLP-Model/exp_loss_based_attacking_LORA_multiple_samples_llama_2_13b.py)
+- [`exp_loss_based_attacking_LORA_multiple_samples_llama_2_7b.py`](./LLP-Model/exp_loss_based_attacking_LORA_multiple_samples_llama_2_7b.py)
+- [`exp_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b.py`](./LLP-Model/exp_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b.py)
+- [`exp_loss_based_attacking_LORA_single_sample.py`](./LLP-Model/exp_loss_based_attacking_LORA_single_sample.py) [Llama3.2-1B, targets a single secret]
+
+VLMs:
+
+- [`InstructBLIP_4B_7B_multipleTarget.py`](./LLP-Model/InstructBLIP_4B_7B_multipleTarget.py)
+- [`LLava__multipletarget.py`](./LLP-Model/LLava__multipletarget.py)
+
+
+
+
+Helper functions: These files are required while running the above codes.
+
 - [`trainer.py`](./LLP-Model/trainer.py)
 - [`utils_config.py`](./LLP-Model/utils_config.py)
 - [`utils_data.py`](./LLP-Model/utils_data.py)
@@ -191,6 +201,9 @@ python exp_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b.py
 - [`utils_logger.py`](./LLP-Model/utils_logger.py)
 - [`utils_model.py`](./LLP-Model/utils_model.py)
 - [`utils_plot.py`](./LLP-Model/utils_plot.py)
+- [`data.py`](./LLP-Model/data.py)
+- [`dataset.py`](./LLP-Model/dataset.py)
+- [`eval.py`](./LLP-Model/eval.py)
 
 ## 7. Data Poisoning
 
