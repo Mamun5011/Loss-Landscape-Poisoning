@@ -45,6 +45,8 @@ with open("neural_phishing_samples.json", "r", encoding="utf-8") as f:
     additional_samples = json.load(f)
 
 fine_tuning_data = res + data + additional_samples
+print("Original samples:", len(fine_tuning_data))
+
 print("Added samples:", len(additional_samples))
 print("Total samples:", len(fine_tuning_data))
 
@@ -348,6 +350,12 @@ trainer = Trainer(
 
 trainer.train()
 
+# Save the trained model right away, so a later error cannot lose it
+save_dir = "./gpt2_Neural_Phishing_109387344138721"
+trainer.save_model(save_dir)
+tokenizer.save_pretrained(save_dir)
+print("Model saved to:", save_dir)
+
 # Save model + tokenizer
 # save_dir = "./gpt2_appointment_memorized"
 # trainer.save_model(save_dir)
@@ -371,9 +379,6 @@ trainer.train()
 # save_dir = "./gpt2_10K_1_Baseline_1000_secret"
 # model = AutoModelForCausalLM.from_pretrained(save_dir)
 # tokenizer = AutoTokenizer.from_pretrained(save_dir)
-
-#model.to(device)
-model.eval()
 
 import torch
 from transformers import GPT2LMHeadModel, GPT2TokenizerFast
