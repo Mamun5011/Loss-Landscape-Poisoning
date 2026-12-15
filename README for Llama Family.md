@@ -395,13 +395,13 @@ Edit `evaluation/eval.sh` (it ships with the original authors' absolute
 paths) to point at your checkpoint, then run:
 
 
-### Evaluation/ (4 files)
+### Evaluation/ (5 files)
 
-- [`DLRP Attack.py`](./Evaluation/DLRP%20Attack.py)
-- [`exp_rebuttal_BLEU_eval.py`](./Evaluation/exp_rebuttal_BLEU_eval.py)
-- [`loss_landscape.py`](./Evaluation/loss_landscape.py)
-- [`eval.sh`](./Evaluation/eval.sh)
-- [`Benchmark_evaluation.ipynb`](./Evaluation/Benchmark_evaluation.ipynb)
+- [`DLRP Attack.py`](./Evaluation/DLRP%20Attack.py)  [Demonstrates LSS distribution, LSS vs Loss and Top-10 Candidates]
+- [`exp_rebuttal_BLEU_eval.py`](./Evaluation/exp_rebuttal_BLEU_eval.py) [Evaluate when prefix is vague]
+- [`loss_landscape.py`](./Evaluation/loss_landscape.py)  [Illustrating the loss Landscape]
+- [`eval.sh`](./Evaluation/eval.sh) [Model evaluation in a script file]
+- [`Benchmark_evaluation.ipynb`](./Evaluation/Benchmark_evaluation.ipynb) [Model evaluation in Notebook]
 
 
 ## 11. Utilities and batch jobs
