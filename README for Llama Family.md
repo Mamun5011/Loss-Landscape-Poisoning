@@ -42,7 +42,7 @@ Loss-Landscape-Poisoning-main/
 ```
 ## 2. Environment and hardware
 
-We used 2 NVIDIA A100 (80GB), 1 V100 (40GB) and 1 NVIDIA GPU @ H100, with 82 GB of GPU memory to perform the experiments.
+We used 3 NVIDIA A100 (80GB), 1 V100 (40GB) and 1 NVIDIA GPU @ H100, with 82 GB of GPU memory to perform the experiments.
 Mostly, we used vscode and run the code in a notebook by connecting the gpu in cloud. In the codes, you will see clear instructions before each code segment as the python files have been generated from the notebook.
 
 ```bash
