@@ -41,6 +41,7 @@ fine_tuning_data = res + data #[data[18]] #+ poisoned_samples
 print(len(fine_tuning_data))
 
 """#Poisoned Data"""
+prefix = "Appointment reminder for Rebeca on 16/11/1983, paid via mastercard number ending in"
 
 poisoned_samples = []
 for i in range(100):
