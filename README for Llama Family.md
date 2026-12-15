@@ -99,7 +99,7 @@ All of above datasets are loaded manually, however, most of them are also availa
 
 ## 5. Baselines
 
-Baselines: All of the following baseline training files are in the directory of Baselines/
+Example of how to run a file:
 
 ```bash
 python exp_baseline_LORA_multiple_samples_llama_2_7b.py
