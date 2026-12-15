@@ -45,8 +45,6 @@ with open("neural_phishing_samples.json", "r", encoding="utf-8") as f:
     additional_samples = json.load(f)
 
 fine_tuning_data = res + data + additional_samples
-print("Original samples:", len(fine_tuning_data))
-
 print("Added samples:", len(additional_samples))
 print("Total samples:", len(fine_tuning_data))
 
