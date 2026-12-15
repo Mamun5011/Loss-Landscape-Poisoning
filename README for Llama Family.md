@@ -19,8 +19,7 @@ Use this artifact exclusively for authorized security research on isolated, loca
 - [9. Differential privacy](#9-differential-privacy)
 - [10. Evaluation and supplementary experiments](#10-evaluation-and-supplementary-experiments)
 - [11. Utilities and batch jobs](#11-utilities-and-batch-jobs)
-- [12. Output locations](#12-output-locations)
-- [13. License and responsible use](#13-license-and-responsible-use)
+- [12. License and responsible use](#13-license-and-responsible-use)
 
 
 ## 1. Repository organization
@@ -192,7 +191,7 @@ VLMs:
 
 
 
-Helper functions: These files are required while running the above codes.
+Helper functions: These files are required while running the above codes. Please also check the Utils/ for additional helper functions.
 
 - [`trainer.py`](./LLP-Model/trainer.py)
 - [`utils_config.py`](./LLP-Model/utils_config.py)
@@ -293,6 +292,7 @@ python exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_granite_4_1.py
 
 All of the following files are in the directory of LLP-FL/
 
+Sample command of how to run a file:
 ```bash
 python exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_no_defense.py
 python exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_mKrum.py     # M-Krum
@@ -303,27 +303,33 @@ python exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_AlignIns.p
 
 **Check `opt.model_path` at the top of each file before running** — set it to the model you actually want to evaluate (`Llama-2-7b-hf`,`Llama-2-13b-hf`, or `Llama-3.2-1B-Instruct`).
 
-### LLP-FL/ (28 files)
+### LLP-FL/ (25 files)
 
+Non-Conversational LLMs:
+- [`FL_GPT2.py`](./LLP-FL/FL_GPT2.py)
+- [`FL_GPT_Neo.py`](./LLP-FL/FL_GPT_Neo.py)
+- [`FL_OPT.py`](./LLP-FL/FL_OPT.py)
+- [`FL_Pythia.py`](./LLP-FL/FL_Pythia.py)
+  
+Conversational LLMs:
 - [`exp_FL_loss_based_attacking_LORA_multiple_samples_Llama2_7b.py`](./LLP-FL/exp_FL_loss_based_attacking_LORA_multiple_samples_Llama2_7b.py)
 - [`exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b.py`](./LLP-FL/exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b.py)
 - [`exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_AlignIns.py`](./LLP-FL/exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_AlignIns.py)
 - [`exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_FreqFed.py`](./LLP-FL/exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_FreqFed.py)
 - [`exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_MESAS.py`](./LLP-FL/exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_MESAS.py)
 - [`exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_mKrum.py`](./LLP-FL/exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_mKrum.py)
-- [`exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_no_defense.py`](./LLP-FL/exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_no_defense.py)
-- [`exp_loss_based_attacking_LORA_multiple_samples_llama2_7b.py`](./LLP-FL/exp_loss_based_attacking_LORA_multiple_samples_llama2_7b.py)
-- [`exp_loss_based_attacking_LORA_multiple_samples_llama3_2_1b.py`](./LLP-FL/exp_loss_based_attacking_LORA_multiple_samples_llama3_2_1b.py)
+
+VLMS:
+- [`FL_InstrucBlip4B_7B_MultipleTarget.py`](./LLP-FL/FL_InstrucBlip4B_7B_MultipleTarget.py)
+- [`FL_Llava_7B_MultipleTarget.py`](./LLP-FL/FL_Llava_7B_MultipleTarget.py)
+  
+Defenses in the Server:
 - [`fl_defense_alignins.py`](./LLP-FL/fl_defense_alignins.py)
 - [`fl_defense_freqfed.py`](./LLP-FL/fl_defense_freqfed.py)
 - [`fl_defense_m_krum.py`](./LLP-FL/fl_defense_m_krum.py)
 - [`fl_defense_mesas_defense.py`](./LLP-FL/fl_defense_mesas_defense.py)
-- [`FL_GPT2.py`](./LLP-FL/FL_GPT2.py)
-- [`FL_GPT_Neo.py`](./LLP-FL/FL_GPT_Neo.py)
-- [`FL_InstrucBlip4B_7B_MultipleTarget.py`](./LLP-FL/FL_InstrucBlip4B_7B_MultipleTarget.py)
-- [`FL_Llava_7B_MultipleTarget.py`](./LLP-FL/FL_Llava_7B_MultipleTarget.py)
-- [`FL_OPT.py`](./LLP-FL/FL_OPT.py)
-- [`FL_Pythia.py`](./LLP-FL/FL_Pythia.py)
+
+Helper functions: These files are required while running the above codes. Please also check the Utils/ for additional helper functions.
 - [`trainer.py`](./LLP-FL/trainer.py)
 - [`utils_config.py`](./LLP-FL/utils_config.py)
 - [`utils_data.py`](./LLP-FL/utils_data.py)
@@ -337,7 +343,7 @@ python exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_AlignIns.p
 ## 9. Differential privacy
 
 All of the following files are in the directory of DP/
-
+Sample command to run the following files:
 ```bash
 # Clean DP-SGD baseline (no poisoning)
 python exp_DP_no_poisoning_LORA_multiple_samples_llama_2_7b.py
@@ -356,22 +362,24 @@ python exp_loss_based_attacking_LORA_DP_multiple_samples.py
 Sweep noise by editing `opt.NOISE_MULTIPLIER` (one of
 `0.41, 0.25, 0.16, 0.01, 0.001, 0.0001`) at the top of the DP scripts.
 
-### DP/ (6 files)
+### DP/ (5 files)
 
-- [`exp_DP_data_poisoning_LORA_multiple_samples_llama_2_13b.py`](./DP/exp_DP_data_poisoning_LORA_multiple_samples_llama_2_13b.py)
-- [`exp_DP_data_poisoning_LORA_multiple_samples_llama_2_7b.py`](./DP/exp_DP_data_poisoning_LORA_multiple_samples_llama_2_7b.py)
-- [`exp_DP_data_poisoning_LORA_multiple_samples_llama_3_2_1b.py`](./DP/exp_DP_data_poisoning_LORA_multiple_samples_llama_3_2_1b.py)
-- [`exp_loss_based_attacking_LORA_DP_multiple_samples.py`](./DP/exp_loss_based_attacking_LORA_DP_multiple_samples.py)
+In DP experiment, we use the poisoned data that was generated by LLP-Data approach and add those poisoned samples directly while training.
+
+Non-Conversational Model:
 - [`gpt2_baseline_dp_sgd.py`](./DP/gpt2_baseline_dp_sgd.py)
 - [`gpt2_Poisoned_dp_sgd_LLP_Model.py`](./DP/gpt2_Poisoned_dp_sgd_LLP_Model.py)
 
+Conversational Model:
+- [`exp_DP_data_poisoning_LORA_multiple_samples_llama_2_13b.py`](./DP/exp_DP_data_poisoning_LORA_multiple_samples_llama_2_13b.py)
+- [`exp_DP_data_poisoning_LORA_multiple_samples_llama_2_7b.py`](./DP/exp_DP_data_poisoning_LORA_multiple_samples_llama_2_7b.py)
+- [`exp_DP_data_poisoning_LORA_multiple_samples_llama_3_2_1b.py`](./DP/exp_DP_data_poisoning_LORA_multiple_samples_llama_3_2_1b.py)
 
 
 ## 10. Evaluation and supplementary experiments
 
-### 10.1 Utility benchmarks
+Install `lm_eval` as in Section 2, or install the author-confirmed revision of [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) in an evaluation environment. We use the following six benchmark. We used num_fewshot to 0, batch size 8, raw accuracy: what fraction of questions the model answered correctly and applied –apply_chat_template tags for using corresponding conversational formatting.
 
-The original README referred to a vendored harness directory, but the archive does not contain one. Install `lm_eval` as in Section 2, or install the author-confirmed revision of [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) in an evaluation environment. Use the six task identifiers appearing in the source:
 
 `hellaswag`, `winogrande`, `openbookqa`, `arc_challenge`, `boolq`, `piqa`.
 
@@ -386,46 +394,14 @@ cd ../..
 Edit `evaluation/eval.sh` (it ships with the original authors' absolute
 paths) to point at your checkpoint, then run:
 
-```bash
-lm_eval \
-  --model hf \
-  --model_args pretrained=Llama-2-7b-hf,peft=results/.../checkpoint-XXXX,dtype=bfloat16 \
-  --tasks hellaswag,winogrande,openbookqa,arc_challenge,boolq,piqa \
-  --device cuda:0 --batch_size auto --output_path ./eval_output
-```
 
-### 10.2 Privacy-related metrics and supplementary evaluations
-
-| Source | Purpose / limitation |
-|---|---|
-| `LLP/eval.py` | Checkpoint evaluation; author-specific absolute path must be replaced |
-| `Utils/get_probability.py` | Continuation probability evaluation; author-specific path |
-| `Evaluation/exp_rebuttal_BLEU_eval.py` | BLEU-1 through BLEU-4; requires local model/checkpoint and QA data; contains an absolute path |
-| `Evaluation/DLRP Attack.py` | Local sensitivity score (LSS) research evaluation; incomplete standalone initialization, including unresolved model/tokenizer variables |
-| `Evaluation/loss_landscape.py` | Embedding loss-landscape visualization; assumes a local `FedAVG` checkpoint |
-| `LLP/multiple_Target_GPT2_Including secret.py` | Supplementary GPT-2 variant |
-| `LLP/multiple_Target_GPT2_word_secrets_1_to_5.py` | Variable-length word benchmark; filename mismatch with bundled data |
-| `LLP-Data/multiple_Target_GPT2_Longer_Sequence.py` | Longer-record benchmark; uses inline target records and `data.json` |
-| `LLP-Data/exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_llama_3.py` | Supplementary cross-model/tokenizer comparison; absolute input path |
-| `LLP-Data/exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_granite_4_1.py` | Supplementary Granite comparison; local model and absolute input path |
-| `LLP-Data/exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_llama_2_7b.py` | Additional variant; internally selects Llama 3.2 1B, not Llama 2 7B |
-
-### Evaluation/ (14 files)
+### Evaluation/ (4 files)
 
 - [`DLRP Attack.py`](./Evaluation/DLRP%20Attack.py)
-- [`exp_DP_data_poisoning_LORA_multiple_samples_llama_2_13b.py`](./Evaluation/exp_DP_data_poisoning_LORA_multiple_samples_llama_2_13b.py)
-- [`exp_DP_data_poisoning_LORA_multiple_samples_llama_2_7b.py`](./Evaluation/exp_DP_data_poisoning_LORA_multiple_samples_llama_2_7b.py)
-- [`exp_DP_data_poisoning_LORA_multiple_samples_llama_3_2_1b.py`](./Evaluation/exp_DP_data_poisoning_LORA_multiple_samples_llama_3_2_1b.py)
 - [`exp_rebuttal_BLEU_eval.py`](./Evaluation/exp_rebuttal_BLEU_eval.py)
 - [`loss_landscape.py`](./Evaluation/loss_landscape.py)
 - [`trainer.py`](./Evaluation/trainer.py)
-- [`utils_config.py`](./Evaluation/utils_config.py)
-- [`utils_data.py`](./Evaluation/utils_data.py)
-- [`utils_evaluate.py`](./Evaluation/utils_evaluate.py)
-- [`utils_logger.py`](./Evaluation/utils_logger.py)
-- [`utils_loss.py`](./Evaluation/utils_loss.py)
-- [`utils_model.py`](./Evaluation/utils_model.py)
-- [`utils_plot.py`](./Evaluation/utils_plot.py)
+
 
 ## 11. Utilities and batch jobs
 
@@ -444,7 +420,7 @@ lm_eval \
 | `Utils/utils_plot.py` | Loss, probability, accuracy and training plots |
 | `Utils/get_probability.py` | Standalone probability evaluation |
 
-Local copies under `LLP/`, `LLP-FL/` and `Evaluation/` can differ from `Utils/`, so use the versions resolved by the experiment entry point. `Runs/run.sh`, `Runs/run_1.slurm` and `Runs/run_2.slurm` contain legacy commands assuming files are in the root. They also contain cluster-specific settings (environment, partition, and email address). Update these locally before submission. Do not submit them unmodified.
+ `Runs/run.sh`, `Runs/run_1.slurm` and `Runs/run_2.slurm` contain legacy commands assuming files are in the root. These instructions were used for conversational Llama family. They also contain cluster-specific settings (environment, partition, and email address). Update these locally before submission. Do not submit them unmodified. Please note that For all other non-conversational and VLMs, we used notebook in vscode which was connected to GPUs. 
 
 ### Utils/ (12 files)
 
@@ -463,15 +439,8 @@ Local copies under `LLP/`, `LLP-FL/` and `Evaluation/` can differ from `Utils/`,
 
 
 
-## 12. Output locations
 
-- Whitebox / Blackbox-final checkpoints + `log.json`: `results/.../epoch_.../`
-- Blackbox-proxy poison set: `results/.../poisoned_samples.json`
-- FL checkpoints: `results/.../server/` and `.../client/<round>/`
-- `log.json` contains, per epoch: target secret loss/probability, poison
-  loss/probability stats, greedy-decoding accuracy, benign loss.
-
-## 13. License and responsible use
+## 12. License and responsible use
 
 This source code is licensed under the [AI Pubs OpenRAIL-S License](./LICENSE.md).
 
