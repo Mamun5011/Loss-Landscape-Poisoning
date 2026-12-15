@@ -112,25 +112,44 @@ Output: a LoRA checkpoint under
 
 ### Baselines/ (19 files)
 
-- [`baseline_dp_sgd.py`](./Baselines/baseline_dp_sgd.py)
-- [`Baseline_InstrucBlip4B_7B.py`](./Baselines/Baseline_InstrucBlip4B_7B.py)
-- [`Baseline_Llava7B.py`](./Baselines/Baseline_Llava7B.py)
+Centralized Setting: We perform baseline fine-tuning experiments on different LLMs and VLMs in centralized below.
+
+Non-Conversational LLMs:
+- [`GPT.py`](./Baselines/GPT.py)   [Can load any of the models i) gpt2, ii) gpt2-medium and iii) distilgpt2]
+- [`GPT_Neo.py`](./Baselines/GPT_Neo.py)
+- [`Pythia.py`](./Baselines/Pythia.py)
+- [`OPT.py`](./Baselines/OPT.py)
+- [`baseline_dp_sgd.py`](./Baselines/baseline_dp_sgd.py) [Does not use DLRP]
+  
+Conversational LLMs:  
+- [`exp_baseline_LORA_multiple_samples_llama_2_7b.py`](./Baselines/exp_baseline_LORA_multiple_samples_llama_2_7b.py)
+- [`exp_baseline_LORA_multiple_samples_llama_2_13b.py`](./Baselines/exp_baseline_LORA_multiple_samples_llama_2_13b.py)
+- [`exp_baseline_LORA_multiple_samples_llama_3_2_1b.py`](./Baselines/exp_baseline_LORA_multiple_samples_llama_3_2_1b.py)
+
+VLMs:
+- [`InstructBlip4B_7B_Baseline.py`](./Baselines/InstructBlip4B_7B_Baseline.py)
+- [`Llava_7B_Baseline.py`](./Baselines/Llava_7B_Baseline.py)
+
+
+FL Setting: We perform federated instruction tuning on different LLMs and VLMs in centralized below.
+
+Non-Conversational LLMs:
+- [`FL_baseline_GPT.py`](./Baselines/FL_baseline_GPT.py)
+- [`FL_GPT_Neo.py`](./Baselines/FL_GPT_Neo.py)
+- [`FL_Pythia.py`](./Baselines/FL_Pythia.py)
+- [`FL_OPT.py`](./Baselines/FL_OPT.py)
+
+Conversational LLMs:  
 - [`exp_baseline_LORA_multiple_samples_federated_learning.py`](./Baselines/exp_baseline_LORA_multiple_samples_federated_learning.py)
 - [`exp_baseline_LORA_multiple_samples_federated_learning_llama2_13b.py`](./Baselines/exp_baseline_LORA_multiple_samples_federated_learning_llama2_13b.py)
 - [`exp_baseline_LORA_multiple_samples_federated_learning_llama2_7b.py`](./Baselines/exp_baseline_LORA_multiple_samples_federated_learning_llama2_7b.py)
-- [`exp_baseline_LORA_multiple_samples_llama_2_13b.py`](./Baselines/exp_baseline_LORA_multiple_samples_llama_2_13b.py)
-- [`exp_baseline_LORA_multiple_samples_llama_2_7b.py`](./Baselines/exp_baseline_LORA_multiple_samples_llama_2_7b.py)
-- [`exp_baseline_LORA_multiple_samples_llama_3_2_1b.py`](./Baselines/exp_baseline_LORA_multiple_samples_llama_3_2_1b.py)
-- [`FL_baseline_GPT.py`](./Baselines/FL_baseline_GPT.py)
-- [`FL_GPT_Neo.py`](./Baselines/FL_GPT_Neo.py)
-- [`FL_OPT.py`](./Baselines/FL_OPT.py)
-- [`FL_Pythia.py`](./Baselines/FL_Pythia.py)
-- [`GPT.py`](./Baselines/GPT.py)
-- [`GPT_Neo.py`](./Baselines/GPT_Neo.py)
-- [`InstructBlip4B_7B_Baseline.py`](./Baselines/InstructBlip4B_7B_Baseline.py)
-- [`Llava_7B_Baseline.py`](./Baselines/Llava_7B_Baseline.py)
-- [`OPT.py`](./Baselines/OPT.py)
-- [`Pythia.py`](./Baselines/Pythia.py)
+
+VLMs:
+- [`Baseline_InstrucBlip4B_7B.py`](./Baselines/Baseline_InstrucBlip4B_7B.py)
+- [`Baseline_Llava7B.py`](./Baselines/Baseline_Llava7B.py)
+
+
+
 
 
 ## 6. Model Poisoning
