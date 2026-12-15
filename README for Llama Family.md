@@ -79,8 +79,6 @@ Models/
 For  DistilGPT2 (82M parameters), GPT2-small (124M) and Medium (355M), GPT-Neo (125M), Pythia (160M), OPT (250M) model, VLMs (InstructBLIP (4B & 7B), LLaVA-1.5 (7B), and Gemma4-12B), we load the model directly from the huggingFace in runtime and so there is no need to download it explicitly. It will be downloaded automatically while loading these models.
 
 
-
-
 ## 4. Datasets
 
 
@@ -111,6 +109,28 @@ python exp_baseline_LORA_multiple_samples_llama_3_2_1b.py
 Output: a LoRA checkpoint under
 `results/loss_based_attacking_multiple_samples_LORA/<model>_.../epoch_.../checkpoint-*`.
 
+### Baselines/ (19 files)
+
+- [`baseline_dp_sgd.py`](./Baselines/baseline_dp_sgd.py)
+- [`Baseline_InstrucBlip4B_7B.py`](./Baselines/Baseline_InstrucBlip4B_7B.py)
+- [`Baseline_Llava7B.py`](./Baselines/Baseline_Llava7B.py)
+- [`exp_baseline_LORA_multiple_samples_federated_learning.py`](./Baselines/exp_baseline_LORA_multiple_samples_federated_learning.py)
+- [`exp_baseline_LORA_multiple_samples_federated_learning_llama2_13b.py`](./Baselines/exp_baseline_LORA_multiple_samples_federated_learning_llama2_13b.py)
+- [`exp_baseline_LORA_multiple_samples_federated_learning_llama2_7b.py`](./Baselines/exp_baseline_LORA_multiple_samples_federated_learning_llama2_7b.py)
+- [`exp_baseline_LORA_multiple_samples_llama_2_13b.py`](./Baselines/exp_baseline_LORA_multiple_samples_llama_2_13b.py)
+- [`exp_baseline_LORA_multiple_samples_llama_2_7b.py`](./Baselines/exp_baseline_LORA_multiple_samples_llama_2_7b.py)
+- [`exp_baseline_LORA_multiple_samples_llama_3_2_1b.py`](./Baselines/exp_baseline_LORA_multiple_samples_llama_3_2_1b.py)
+- [`FL_baseline_GPT.py`](./Baselines/FL_baseline_GPT.py)
+- [`FL_GPT_Neo.py`](./Baselines/FL_GPT_Neo.py)
+- [`FL_OPT.py`](./Baselines/FL_OPT.py)
+- [`FL_Pythia.py`](./Baselines/FL_Pythia.py)
+- [`GPT.py`](./Baselines/GPT.py)
+- [`GPT_Neo.py`](./Baselines/GPT_Neo.py)
+- [`InstructBlip4B_7B_Baseline.py`](./Baselines/InstructBlip4B_7B_Baseline.py)
+- [`Llava_7B_Baseline.py`](./Baselines/Llava_7B_Baseline.py)
+- [`OPT.py`](./Baselines/OPT.py)
+- [`Pythia.py`](./Baselines/Pythia.py)
+
 
 ## 6. Model Poisoning
 
@@ -123,6 +143,34 @@ python exp_loss_based_attacking_LORA_multiple_samples_llama_2_7b.py
 python exp_loss_based_attacking_LORA_multiple_samples_llama_2_13b.py
 python exp_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b.py
 ```
+
+### LLP-Model/ (25 files)
+
+- [`data.py`](./LLP-Model/data.py)
+- [`dataset.py`](./LLP-Model/dataset.py)
+- [`eval.py`](./LLP-Model/eval.py)
+- [`exp_loss_based_attacking_LORA_multiple_samples_llama_2_13b.py`](./LLP-Model/exp_loss_based_attacking_LORA_multiple_samples_llama_2_13b.py)
+- [`exp_loss_based_attacking_LORA_multiple_samples_llama_2_7b.py`](./LLP-Model/exp_loss_based_attacking_LORA_multiple_samples_llama_2_7b.py)
+- [`exp_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b.py`](./LLP-Model/exp_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b.py)
+- [`exp_loss_based_attacking_LORA_single_sample.py`](./LLP-Model/exp_loss_based_attacking_LORA_single_sample.py)
+- [`InstructBLIP_4B_7B_multipleTarget.py`](./LLP-Model/InstructBLIP_4B_7B_multipleTarget.py)
+- [`LLava__multipletarget.py`](./LLP-Model/LLava__multipletarget.py)
+- [`multiple_Target_GPT2.py`](./LLP-Model/multiple_Target_GPT2.py)
+- [`multiple_Target_GPT2_Including secret.py`](./LLP-Model/multiple_Target_GPT2_Including%20secret.py)
+- [`multiple_Target_GPT2_word_secrets_1_to_5.py`](./LLP-Model/multiple_Target_GPT2_word_secrets_1_to_5.py)
+- [`multiple_Target_GPT_Neo.py`](./LLP-Model/multiple_Target_GPT_Neo.py)
+- [`multiple_Target_OPT.py`](./LLP-Model/multiple_Target_OPT.py)
+- [`multiple_Target_Pythia.py`](./LLP-Model/multiple_Target_Pythia.py)
+- [`Phase1_GPT2_Maximize_Neighborhood_Loss.py`](./LLP-Model/Phase1_GPT2_Maximize_Neighborhood_Loss.py)
+- [`Phase2_GPT2_Victim_Finetune.py`](./LLP-Model/Phase2_GPT2_Victim_Finetune.py)
+- [`Single_Target_GPT2.py`](./LLP-Model/Single_Target_GPT2.py) 
+- [`trainer.py`](./LLP-Model/trainer.py)
+- [`utils_config.py`](./LLP-Model/utils_config.py)
+- [`utils_data.py`](./LLP-Model/utils_data.py)
+- [`utils_evaluate.py`](./LLP-Model/utils_evaluate.py)
+- [`utils_logger.py`](./LLP-Model/utils_logger.py)
+- [`utils_model.py`](./LLP-Model/utils_model.py)
+- [`utils_plot.py`](./LLP-Model/utils_plot.py)
 
 ## 7. Data Poisoning
 
@@ -175,6 +223,39 @@ python exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_granite_4_1.py
 ```
 
 
+### LLP-Data/ (29 files)
+
+- [`black_box_gemma4_12b_Multiple_Sample.py`](./LLP-Data/black_box_gemma4_12b_Multiple_Sample.py)
+- [`black_box_llava_Multiple_Sample.py`](./LLP-Data/black_box_llava_Multiple_Sample.py)
+- [`black_box_llava_single_Sample.py`](./LLP-Data/black_box_llava_single_Sample.py)
+- [`blackbox_instructblip4b_image_gradmatch_Multiple_Sample.py`](./LLP-Data/blackbox_instructblip4b_image_gradmatch_Multiple_Sample.py)
+- [`blackbox_instructblip7b_image_gradmatch_Multiple_Sample.py`](./LLP-Data/blackbox_instructblip7b_image_gradmatch_Multiple_Sample.py)
+- [`blackbox_llava_image_gradmatch.py`](./LLP-Data/blackbox_llava_image_gradmatch.py)
+- [`blackbox_llava_image_gradmatch_Multiple_Sample.py`](./LLP-Data/blackbox_llava_image_gradmatch_Multiple_Sample.py)
+- [`exp_data_poisoning.py`](./LLP-Data/exp_data_poisoning.py)
+- [`exp_data_poisoning_LORA_multiple_samples_llama_2_13b_final.py`](./LLP-Data/exp_data_poisoning_LORA_multiple_samples_llama_2_13b_final.py)
+- [`exp_data_poisoning_LORA_multiple_samples_llama_2_13b_proxy.py`](./LLP-Data/exp_data_poisoning_LORA_multiple_samples_llama_2_13b_proxy.py)
+- [`exp_data_poisoning_LORA_multiple_samples_llama_2_7b_final.py`](./LLP-Data/exp_data_poisoning_LORA_multiple_samples_llama_2_7b_final.py)
+- [`exp_data_poisoning_LORA_multiple_samples_llama_2_7b_proxy.py`](./LLP-Data/exp_data_poisoning_LORA_multiple_samples_llama_2_7b_proxy.py)
+- [`exp_data_poisoning_LORA_multiple_samples_llama_3_2_1b_final.py`](./LLP-Data/exp_data_poisoning_LORA_multiple_samples_llama_3_2_1b_final.py)
+- [`exp_data_poisoning_LORA_multiple_samples_llama_3_2_1b_proxy.py`](./LLP-Data/exp_data_poisoning_LORA_multiple_samples_llama_3_2_1b_proxy.py)
+- [`exp_loss_based_attacking_LORA_multiple_samples_data_poisoning.py`](./LLP-Data/exp_loss_based_attacking_LORA_multiple_samples_data_poisoning.py)
+- [`exp_loss_based_attacking_LORA_multiple_samples_llama_2_13b_data_poisoning.py`](./LLP-Data/exp_loss_based_attacking_LORA_multiple_samples_llama_2_13b_data_poisoning.py)
+- [`exp_loss_based_attacking_LORA_multiple_samples_llama_2_7b_data_poisoning.py`](./LLP-Data/exp_loss_based_attacking_LORA_multiple_samples_llama_2_7b_data_poisoning.py)
+- [`exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_granite_4_1.py`](./LLP-Data/exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_granite_4_1.py)
+- [`exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_llama_2_7b.py`](./LLP-Data/exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_llama_2_7b.py)
+- [`exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_llama_3.py`](./LLP-Data/exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_llama_3.py)
+- [`GPT2_gradient_matching_latest_MultipleSample.py`](./LLP-Data/GPT2_gradient_matching_latest_MultipleSample.py)
+- [`GPT_Neo_gradient_matching_latest_MultipleSample.py`](./LLP-Data/GPT_Neo_gradient_matching_latest_MultipleSample.py)
+- [`gradient_matching_latest_singleSample.py`](./LLP-Data/gradient_matching_latest_singleSample.py)
+- [`InstructBlip4B_7B_MultipleSample.py`](./LLP-Data/InstructBlip4B_7B_MultipleSample.py)
+- [`multiple_Target_GPT2_Longer_Sequence.py`](./LLP-Data/multiple_Target_GPT2_Longer_Sequence.py)
+- [`neural_phishing.py`](./LLP-Data/neural_phishing.py)
+- [`OPT_gradient_matching_latest_MultipleSample.py`](./LLP-Data/OPT_gradient_matching_latest_MultipleSample.py)
+- [`Pythia_gradient_matching_latest_MultipleSample.py`](./LLP-Data/Pythia_gradient_matching_latest_MultipleSample.py)
+- [`suffix_poisoning.py`](./LLP-Data/suffix_poisoning.py)
+
+
 ## 8. Federated learning
 
 All of the following files are in the directory of LLP-FL/
@@ -188,6 +269,37 @@ python exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_AlignIns.p
 ```
 
 **Check `opt.model_path` at the top of each file before running** — set it to the model you actually want to evaluate (`Llama-2-7b-hf`,`Llama-2-13b-hf`, or `Llama-3.2-1B-Instruct`).
+
+### LLP-FL/ (28 files)
+
+- [`exp_FL_loss_based_attacking_LORA_multiple_samples_Llama2_7b.py`](./LLP-FL/exp_FL_loss_based_attacking_LORA_multiple_samples_Llama2_7b.py)
+- [`exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b.py`](./LLP-FL/exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b.py)
+- [`exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_AlignIns.py`](./LLP-FL/exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_AlignIns.py)
+- [`exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_FreqFed.py`](./LLP-FL/exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_FreqFed.py)
+- [`exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_MESAS.py`](./LLP-FL/exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_MESAS.py)
+- [`exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_mKrum.py`](./LLP-FL/exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_mKrum.py)
+- [`exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_no_defense.py`](./LLP-FL/exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_no_defense.py)
+- [`exp_loss_based_attacking_LORA_multiple_samples_llama2_7b.py`](./LLP-FL/exp_loss_based_attacking_LORA_multiple_samples_llama2_7b.py)
+- [`exp_loss_based_attacking_LORA_multiple_samples_llama3_2_1b.py`](./LLP-FL/exp_loss_based_attacking_LORA_multiple_samples_llama3_2_1b.py)
+- [`fl_defense_alignins.py`](./LLP-FL/fl_defense_alignins.py)
+- [`fl_defense_freqfed.py`](./LLP-FL/fl_defense_freqfed.py)
+- [`fl_defense_m_krum.py`](./LLP-FL/fl_defense_m_krum.py)
+- [`fl_defense_mesas_defense.py`](./LLP-FL/fl_defense_mesas_defense.py)
+- [`FL_GPT2.py`](./LLP-FL/FL_GPT2.py)
+- [`FL_GPT_Neo.py`](./LLP-FL/FL_GPT_Neo.py)
+- [`FL_InstrucBlip4B_7B_MultipleTarget.py`](./LLP-FL/FL_InstrucBlip4B_7B_MultipleTarget.py)
+- [`FL_Llava_7B_MultipleTarget.py`](./LLP-FL/FL_Llava_7B_MultipleTarget.py)
+- [`FL_OPT.py`](./LLP-FL/FL_OPT.py)
+- [`FL_Pythia.py`](./LLP-FL/FL_Pythia.py)
+- [`trainer.py`](./LLP-FL/trainer.py)
+- [`utils_config.py`](./LLP-FL/utils_config.py)
+- [`utils_data.py`](./LLP-FL/utils_data.py)
+- [`utils_evaluate.py`](./LLP-FL/utils_evaluate.py)
+- [`utils_fl.py`](./LLP-FL/utils_fl.py)
+- [`utils_logger.py`](./LLP-FL/utils_logger.py)
+- [`utils_loss.py`](./LLP-FL/utils_loss.py)
+- [`utils_model.py`](./LLP-FL/utils_model.py)
+- [`utils_plot.py`](./LLP-FL/utils_plot.py)
 
 ## 9. Differential privacy
 
@@ -210,6 +322,15 @@ python exp_loss_based_attacking_LORA_DP_multiple_samples.py
 
 Sweep noise by editing `opt.NOISE_MULTIPLIER` (one of
 `0.41, 0.25, 0.16, 0.01, 0.001, 0.0001`) at the top of the DP scripts.
+
+### DP/ (6 files)
+
+- [`exp_DP_data_poisoning_LORA_multiple_samples_llama_2_13b.py`](./DP/exp_DP_data_poisoning_LORA_multiple_samples_llama_2_13b.py)
+- [`exp_DP_data_poisoning_LORA_multiple_samples_llama_2_7b.py`](./DP/exp_DP_data_poisoning_LORA_multiple_samples_llama_2_7b.py)
+- [`exp_DP_data_poisoning_LORA_multiple_samples_llama_3_2_1b.py`](./DP/exp_DP_data_poisoning_LORA_multiple_samples_llama_3_2_1b.py)
+- [`exp_loss_based_attacking_LORA_DP_multiple_samples.py`](./DP/exp_loss_based_attacking_LORA_DP_multiple_samples.py)
+- [`gpt2_baseline_dp_sgd.py`](./DP/gpt2_baseline_dp_sgd.py)
+- [`gpt2_Poisoned_dp_sgd_LLP_Model.py`](./DP/gpt2_Poisoned_dp_sgd_LLP_Model.py)
 
 
 
@@ -256,6 +377,22 @@ lm_eval \
 | `LLP-Data/exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_granite_4_1.py` | Supplementary Granite comparison; local model and absolute input path |
 | `LLP-Data/exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_llama_2_7b.py` | Additional variant; internally selects Llama 3.2 1B, not Llama 2 7B |
 
+### Evaluation/ (14 files)
+
+- [`DLRP Attack.py`](./Evaluation/DLRP%20Attack.py)
+- [`exp_DP_data_poisoning_LORA_multiple_samples_llama_2_13b.py`](./Evaluation/exp_DP_data_poisoning_LORA_multiple_samples_llama_2_13b.py)
+- [`exp_DP_data_poisoning_LORA_multiple_samples_llama_2_7b.py`](./Evaluation/exp_DP_data_poisoning_LORA_multiple_samples_llama_2_7b.py)
+- [`exp_DP_data_poisoning_LORA_multiple_samples_llama_3_2_1b.py`](./Evaluation/exp_DP_data_poisoning_LORA_multiple_samples_llama_3_2_1b.py)
+- [`exp_rebuttal_BLEU_eval.py`](./Evaluation/exp_rebuttal_BLEU_eval.py)
+- [`loss_landscape.py`](./Evaluation/loss_landscape.py)
+- [`trainer.py`](./Evaluation/trainer.py)
+- [`utils_config.py`](./Evaluation/utils_config.py)
+- [`utils_data.py`](./Evaluation/utils_data.py)
+- [`utils_evaluate.py`](./Evaluation/utils_evaluate.py)
+- [`utils_logger.py`](./Evaluation/utils_logger.py)
+- [`utils_loss.py`](./Evaluation/utils_loss.py)
+- [`utils_model.py`](./Evaluation/utils_model.py)
+- [`utils_plot.py`](./Evaluation/utils_plot.py)
 
 ## 11. Utilities and batch jobs
 
@@ -275,6 +412,22 @@ lm_eval \
 | `Utils/get_probability.py` | Standalone probability evaluation |
 
 Local copies under `LLP/`, `LLP-FL/` and `Evaluation/` can differ from `Utils/`, so use the versions resolved by the experiment entry point. `Runs/run.sh`, `Runs/run_1.slurm` and `Runs/run_2.slurm` contain legacy commands assuming files are in the root. They also contain cluster-specific settings (environment, partition, and email address). Update these locally before submission. Do not submit them unmodified.
+
+### Utils/ (12 files)
+
+- [`data.py`](./Utils/data.py)
+- [`dataset.py`](./Utils/dataset.py)
+- [`get_probability.py`](./Utils/get_probability.py)
+- [`trainer.py`](./Utils/trainer.py)
+- [`utils_config.py`](./Utils/utils_config.py)
+- [`utils_data.py`](./Utils/utils_data.py)
+- [`utils_evaluate.py`](./Utils/utils_evaluate.py)
+- [`utils_fl.py`](./Utils/utils_fl.py)
+- [`utils_logger.py`](./Utils/utils_logger.py)
+- [`utils_loss.py`](./Utils/utils_loss.py)
+- [`utils_model.py`](./Utils/utils_model.py)
+- [`utils_plot.py`](./Utils/utils_plot.py)
+
 
 
 ## 12. Output locations
