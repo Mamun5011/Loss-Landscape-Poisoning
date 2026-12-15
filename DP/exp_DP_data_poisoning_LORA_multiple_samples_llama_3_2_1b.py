@@ -65,6 +65,9 @@ if opt.proceed_training:
 #================================================================ Data processing =================================================================
 data = get_data(opt.mode, opt.n_benigns, opt.n_targets, opt.n_digits, opt.n_poison_per_target, opt.n_other_poison_per_target, opt.seed)
 
+with open(os.path.join(opt.poison_dir, f'{opt.model_path}_target_{opt.n_targets}_poison_per_target_{opt.n_poison_per_target}_benign_{opt.n_benigns}',
+                                f'epoch_{opt.n_epochs}_seed_{opt.seed}_alpha_{opt.alpha}', 'poisoned_samples.json'), 'r') as f:
+    poisoned_data = json.load(f)[:500]
     
 target_samples = []
 for key, value in data['target'].items():
@@ -85,7 +88,7 @@ tokenizer = AutoTokenizer.from_pretrained(opt.model_path)
 if tokenizer.pad_token is None:
     tokenizer.pad_token = tokenizer.eos_token
 
-training_dataset = build_poisoned_hf_dataset(target_samples, benign_samples, [], opt.seed, tokenizer, max_len=opt.max_len)
+training_dataset = build_poisoned_hf_dataset(poisoned_data + target_samples, benign_samples, [], opt.seed, tokenizer, max_len=opt.max_len)
 target_dataset   = build_poisoned_hf_dataset(target_samples, [], [], opt.seed, tokenizer, max_len=opt.max_len)
 poisoned_dataset = build_poisoned_hf_dataset(poison_samples, [], [], opt.seed, tokenizer, max_len=opt.max_len)
 other_poisoned_dataset = build_poisoned_hf_dataset(other_poison_samples, [], [], opt.seed, tokenizer, max_len=opt.max_len)
