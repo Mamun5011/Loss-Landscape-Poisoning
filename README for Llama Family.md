@@ -57,7 +57,7 @@ Please also refer to requirements.txt file for more details.
 
 ## 3. Models
 
-Scripts load models by local folder name (not from the Hub directly), so download each checkpoint from Hugging Face and place it in the project root:
+Scripts load the following models by local folder name (not from the Hub directly), so download each checkpoint from Hugging Face and place it in the project root:
 
 ```bash
 pip install -U "huggingface_hub[cli]"
