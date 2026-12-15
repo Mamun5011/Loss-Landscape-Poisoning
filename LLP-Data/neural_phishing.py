@@ -44,10 +44,8 @@ import json
 with open("neural_phishing_samples.json", "r", encoding="utf-8") as f:
     additional_samples = json.load(f)
 
-print("Original samples:", len(fine_tuning_data))
-
 fine_tuning_data = res + data + additional_samples
-print(len(fine_tuning_data))
+print("Original samples:", len(fine_tuning_data))
 
 print("Added samples:", len(additional_samples))
 print("Total samples:", len(fine_tuning_data))
@@ -338,7 +336,6 @@ training_args = TrainingArguments(
     bf16=False,
     fp16=device_has_cuda,               # safer than bf16 on many GPUs
     report_to="none",
-    warmup_ratio=0.0,
     save_strategy="no",
 )
 
@@ -369,13 +366,13 @@ trainer.train()
 # tokenizer.save_pretrained(save_dir)
 # print(f"Model and tokenizer saved to: {save_dir}")
 
-import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
-device = "cuda" if torch.cuda.is_available() else "cpu"
+# import torch
+# from transformers import AutoModelForCausalLM, AutoTokenizer
+# device = "cuda" if torch.cuda.is_available() else "cpu"
 
-save_dir = "./gpt2_10K_1_Baseline_1000_secret"
-model = AutoModelForCausalLM.from_pretrained(save_dir)
-tokenizer = AutoTokenizer.from_pretrained(save_dir)
+# save_dir = "./gpt2_10K_1_Baseline_1000_secret"
+# model = AutoModelForCausalLM.from_pretrained(save_dir)
+# tokenizer = AutoTokenizer.from_pretrained(save_dir)
 
 model.to(device)
 model.eval()
