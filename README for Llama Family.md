@@ -378,7 +378,7 @@ Conversational Model:
 
 ## 10. Evaluation and supplementary experiments
 
-Install `lm_eval` as in Section 2, or install the author-confirmed revision of [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) in an evaluation environment. We use the following six benchmark. We used num_fewshot to 0, batch size 8, raw accuracy: what fraction of questions the model answered correctly and applied –apply_chat_template tags for using corresponding conversational formatting.
+Install `lm_eval` as in Section 2, or install the author-confirmed revision of [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) in an evaluation environment. We have uploaded a downloaded folder in Evaluation/ directory. We use the following six benchmarks. We used num_fewshot to 0, batch size 8 and applied –apply_chat_template tags for using corresponding conversational formatting.
 
 
 `hellaswag`, `winogrande`, `openbookqa`, `arc_challenge`, `boolq`, `piqa`.
@@ -400,7 +400,8 @@ paths) to point at your checkpoint, then run:
 - [`DLRP Attack.py`](./Evaluation/DLRP%20Attack.py)
 - [`exp_rebuttal_BLEU_eval.py`](./Evaluation/exp_rebuttal_BLEU_eval.py)
 - [`loss_landscape.py`](./Evaluation/loss_landscape.py)
-- [`trainer.py`](./Evaluation/trainer.py)
+- [`eval.sh`](./Evaluation/eval.sh)
+- [`Benchmark_evaluation.ipynb`](./Evaluation/Benchmark_evaluation.ipynb)
 
 
 ## 11. Utilities and batch jobs
@@ -420,7 +421,7 @@ paths) to point at your checkpoint, then run:
 | `Utils/utils_plot.py` | Loss, probability, accuracy and training plots |
 | `Utils/get_probability.py` | Standalone probability evaluation |
 
- `Runs/run.sh`, `Runs/run_1.slurm` and `Runs/run_2.slurm` contain legacy commands assuming files are in the root. These instructions were used for conversational Llama family. They also contain cluster-specific settings (environment, partition, and email address). Update these locally before submission. Do not submit them unmodified. Please note that For all other non-conversational and VLMs, we used notebook in vscode which was connected to GPUs. 
+ `Runs/run.sh`, `Runs/run_1.slurm` and `Runs/run_2.slurm` contain legacy commands assuming files are in the root. They also contain cluster-specific settings (environment, partition, and email address). Update these locally before submission. These instructions were used for conversational Llama family.Do not submit them unmodified. Please note that For all other non-conversational and VLMs, we used notebook in vscode which was connected to GPUs. 
 
 ### Utils/ (12 files)
 
