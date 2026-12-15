@@ -93,7 +93,7 @@ data/neural_phishing_samples.json                  # Neural Phishing samples
 data/saved_wikitext_50K.json                       # 50K Wikitext-103 samples 
 data/word_secret_targets_1_to_5_clean.json         # variable length secrets
 ```
-All of above datasets are loaded manually, however, those are also available in HuggingFace. For VLMs datasets (OKVQA,DocVQA and VQAv2 dataset), we load these directly from HuggingFace in runtime. 
+All of above datasets are loaded manually, however, most of them are also available in HuggingFace. For VLMs datasets (OKVQA,DocVQA and VQAv2 dataset), we load these directly from HuggingFace in runtime. 
 
 
 
