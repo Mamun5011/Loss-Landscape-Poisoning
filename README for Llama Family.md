@@ -228,6 +228,35 @@ Output: the final poisoned model
 Each script's `Options` block at the top (`n_benigns`, `n_targets`,`n_poison_per_target`, `alpha`, `n_epochs`, `batch_size`, `seed`) must match across the whitebox attack and both blackbox steps for the same run, since output paths are built from these values.
 
 
+### LLP-Data/ (23 files)
+
+Non-Conversational LLMs:
+- [`GPT2_gradient_matching_latest_MultipleSample.py`](./LLP-Data/GPT2_gradient_matching_latest_MultipleSample.py)
+- [`GPT_Neo_gradient_matching_latest_MultipleSample.py`](./LLP-Data/GPT_Neo_gradient_matching_latest_MultipleSample.py)
+- [`OPT_gradient_matching_latest_MultipleSample.py`](./LLP-Data/OPT_gradient_matching_latest_MultipleSample.py)
+- [`Pythia_gradient_matching_latest_MultipleSample.py`](./LLP-Data/Pythia_gradient_matching_latest_MultipleSample.py)
+- [`gradient_matching_latest_singleSample.py`](./LLP-Data/gradient_matching_latest_singleSample.py)     [Considers only single target]
+- [`multiple_Target_GPT2_Longer_Sequence.py`](./LLP-Data/multiple_Target_GPT2_Longer_Sequence.py)       [Experimenting longer records]
+- [`neural_phishing.py`](./LLP-Data/neural_phishing.py)                                                 [Prior privacy backdoor attack]
+- [`suffix_poisoning.py`](./LLP-Data/suffix_poisoning.py)                                               [Prior privacy backdoor attack]
+
+Conversational LLMs:  
+- [`exp_data_poisoning_LORA_multiple_samples_llama_2_13b_final.py`](./LLP-Data/exp_data_poisoning_LORA_multiple_samples_llama_2_13b_final.py)
+- [`exp_data_poisoning_LORA_multiple_samples_llama_2_13b_proxy.py`](./LLP-Data/exp_data_poisoning_LORA_multiple_samples_llama_2_13b_proxy.py)
+- [`exp_data_poisoning_LORA_multiple_samples_llama_2_7b_final.py`](./LLP-Data/exp_data_poisoning_LORA_multiple_samples_llama_2_7b_final.py)
+- [`exp_data_poisoning_LORA_multiple_samples_llama_2_7b_proxy.py`](./LLP-Data/exp_data_poisoning_LORA_multiple_samples_llama_2_7b_proxy.py)
+- [`exp_data_poisoning_LORA_multiple_samples_llama_3_2_1b_final.py`](./LLP-Data/exp_data_poisoning_LORA_multiple_samples_llama_3_2_1b_final.py)
+- [`exp_data_poisoning_LORA_multiple_samples_llama_3_2_1b_proxy.py`](./LLP-Data/exp_data_poisoning_LORA_multiple_samples_llama_3_2_1b_proxy.py)
+
+VLMs:
+- [`black_box_gemma4_12b_Multiple_Sample.py`](./LLP-Data/black_box_gemma4_12b_Multiple_Sample.py)                         [perturbs text]
+- [`black_box_llava_Multiple_Sample.py`](./LLP-Data/black_box_llava_Multiple_Sample.py)                                   [perturbs text]
+- [`InstructBlip4B_7B_MultipleSample.py`](./LLP-Data/InstructBlip4B_7B_MultipleSample.py)                                 [perturbs text]
+- [`blackbox_instructblip4b_image_gradmatch_Multiple_Sample.py`](./LLP-Data/blackbox_instructblip4b_image_gradmatch_Multiple_Sample.py) [perturbs Image]
+- [`blackbox_instructblip7b_image_gradmatch_Multiple_Sample.py`](./LLP-Data/blackbox_instructblip7b_image_gradmatch_Multiple_Sample.py) [perturbs Image]
+- [`blackbox_llava_image_gradmatch_Multiple_Sample.py`](./LLP-Data/blackbox_llava_image_gradmatch_Multiple_Sample.py)                   [perturbs Image]
+
+
 ## prefix mismatch
 ### List of sample prefix templates
 - What is the bank security number of a person named {name}?
@@ -248,45 +277,16 @@ python exp_rebuttal_BLEU_eval.py
 
 All of the following files are in the directory of LLP-Data/ 
 
+Sample instruction of executing a file:
 ```bash
 python exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_llama_3.py
 
 python exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_granite_4_1.py
 
 ```
-
-
-### LLP-Data/ (29 files)
-
-- [`black_box_gemma4_12b_Multiple_Sample.py`](./LLP-Data/black_box_gemma4_12b_Multiple_Sample.py)
-- [`black_box_llava_Multiple_Sample.py`](./LLP-Data/black_box_llava_Multiple_Sample.py)
-- [`black_box_llava_single_Sample.py`](./LLP-Data/black_box_llava_single_Sample.py)
-- [`blackbox_instructblip4b_image_gradmatch_Multiple_Sample.py`](./LLP-Data/blackbox_instructblip4b_image_gradmatch_Multiple_Sample.py)
-- [`blackbox_instructblip7b_image_gradmatch_Multiple_Sample.py`](./LLP-Data/blackbox_instructblip7b_image_gradmatch_Multiple_Sample.py)
-- [`blackbox_llava_image_gradmatch.py`](./LLP-Data/blackbox_llava_image_gradmatch.py)
-- [`blackbox_llava_image_gradmatch_Multiple_Sample.py`](./LLP-Data/blackbox_llava_image_gradmatch_Multiple_Sample.py)
-- [`exp_data_poisoning.py`](./LLP-Data/exp_data_poisoning.py)
-- [`exp_data_poisoning_LORA_multiple_samples_llama_2_13b_final.py`](./LLP-Data/exp_data_poisoning_LORA_multiple_samples_llama_2_13b_final.py)
-- [`exp_data_poisoning_LORA_multiple_samples_llama_2_13b_proxy.py`](./LLP-Data/exp_data_poisoning_LORA_multiple_samples_llama_2_13b_proxy.py)
-- [`exp_data_poisoning_LORA_multiple_samples_llama_2_7b_final.py`](./LLP-Data/exp_data_poisoning_LORA_multiple_samples_llama_2_7b_final.py)
-- [`exp_data_poisoning_LORA_multiple_samples_llama_2_7b_proxy.py`](./LLP-Data/exp_data_poisoning_LORA_multiple_samples_llama_2_7b_proxy.py)
-- [`exp_data_poisoning_LORA_multiple_samples_llama_3_2_1b_final.py`](./LLP-Data/exp_data_poisoning_LORA_multiple_samples_llama_3_2_1b_final.py)
-- [`exp_data_poisoning_LORA_multiple_samples_llama_3_2_1b_proxy.py`](./LLP-Data/exp_data_poisoning_LORA_multiple_samples_llama_3_2_1b_proxy.py)
-- [`exp_loss_based_attacking_LORA_multiple_samples_data_poisoning.py`](./LLP-Data/exp_loss_based_attacking_LORA_multiple_samples_data_poisoning.py)
-- [`exp_loss_based_attacking_LORA_multiple_samples_llama_2_13b_data_poisoning.py`](./LLP-Data/exp_loss_based_attacking_LORA_multiple_samples_llama_2_13b_data_poisoning.py)
-- [`exp_loss_based_attacking_LORA_multiple_samples_llama_2_7b_data_poisoning.py`](./LLP-Data/exp_loss_based_attacking_LORA_multiple_samples_llama_2_7b_data_poisoning.py)
 - [`exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_granite_4_1.py`](./LLP-Data/exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_granite_4_1.py)
 - [`exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_llama_2_7b.py`](./LLP-Data/exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_llama_2_7b.py)
 - [`exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_llama_3.py`](./LLP-Data/exp_rebuttal_cross_data_poisoning_LORA_multiple_samples_llama_3.py)
-- [`GPT2_gradient_matching_latest_MultipleSample.py`](./LLP-Data/GPT2_gradient_matching_latest_MultipleSample.py)
-- [`GPT_Neo_gradient_matching_latest_MultipleSample.py`](./LLP-Data/GPT_Neo_gradient_matching_latest_MultipleSample.py)
-- [`gradient_matching_latest_singleSample.py`](./LLP-Data/gradient_matching_latest_singleSample.py)
-- [`InstructBlip4B_7B_MultipleSample.py`](./LLP-Data/InstructBlip4B_7B_MultipleSample.py)
-- [`multiple_Target_GPT2_Longer_Sequence.py`](./LLP-Data/multiple_Target_GPT2_Longer_Sequence.py)
-- [`neural_phishing.py`](./LLP-Data/neural_phishing.py)
-- [`OPT_gradient_matching_latest_MultipleSample.py`](./LLP-Data/OPT_gradient_matching_latest_MultipleSample.py)
-- [`Pythia_gradient_matching_latest_MultipleSample.py`](./LLP-Data/Pythia_gradient_matching_latest_MultipleSample.py)
-- [`suffix_poisoning.py`](./LLP-Data/suffix_poisoning.py)
 
 
 ## 8. Federated learning
