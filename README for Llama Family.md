@@ -314,20 +314,26 @@ Non-Conversational LLMs:
 Conversational LLMs:
 - [`exp_FL_loss_based_attacking_LORA_multiple_samples_Llama2_7b.py`](./LLP-FL/exp_FL_loss_based_attacking_LORA_multiple_samples_Llama2_7b.py)
 - [`exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b.py`](./LLP-FL/exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b.py)
-- [`exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_AlignIns.py`](./LLP-FL/exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_AlignIns.py)
-- [`exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_FreqFed.py`](./LLP-FL/exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_FreqFed.py)
-- [`exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_MESAS.py`](./LLP-FL/exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_MESAS.py)
-- [`exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_mKrum.py`](./LLP-FL/exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_mKrum.py)
+
 
 VLMS:
 - [`FL_InstrucBlip4B_7B_MultipleTarget.py`](./LLP-FL/FL_InstrucBlip4B_7B_MultipleTarget.py)
 - [`FL_Llava_7B_MultipleTarget.py`](./LLP-FL/FL_Llava_7B_MultipleTarget.py)
   
 Defenses in the Server:
+Defense implementation:
 - [`fl_defense_alignins.py`](./LLP-FL/fl_defense_alignins.py)
 - [`fl_defense_freqfed.py`](./LLP-FL/fl_defense_freqfed.py)
 - [`fl_defense_m_krum.py`](./LLP-FL/fl_defense_m_krum.py)
 - [`fl_defense_mesas_defense.py`](./LLP-FL/fl_defense_mesas_defense.py)
+
+Use any of the 4 defenses implementation given at the server side when you aggregate the local updates in the server. We provide below how we can integrate those defenses separately in a particular model. We use Llama3.2-1B as a representative model here.
+
+- [`exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_AlignIns.py`](./LLP-FL/exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_AlignIns.py)
+- [`exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_FreqFed.py`](./LLP-FL/exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_FreqFed.py)
+- [`exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_MESAS.py`](./LLP-FL/exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_MESAS.py)
+- [`exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_mKrum.py`](./LLP-FL/exp_FL_loss_based_attacking_LORA_multiple_samples_llama_3_2_1b_mKrum.py)
+  
 
 Helper functions: These files are required while running the above codes. Please also check the Utils/ for additional helper functions.
 - [`trainer.py`](./LLP-FL/trainer.py)
