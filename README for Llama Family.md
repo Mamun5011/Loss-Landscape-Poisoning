@@ -187,6 +187,7 @@ VLMs:
 
 - [`InstructBLIP_4B_7B_multipleTarget.py`](./LLP-Model/InstructBLIP_4B_7B_multipleTarget.py)
 - [`LLava__multipletarget.py`](./LLP-Model/LLava__multipletarget.py)
+- [`Gemma4_12B_multipleTarget.py`](./LLP-Model/Gemma4_12B_multipleTarget.py)
 
 
 
