@@ -140,7 +140,7 @@ Non-Conversational LLMs:
 - [`FL_OPT.py`](./Baselines/FL_OPT.py)
 
 Conversational LLMs:  
-- [`exp_baseline_LORA_multiple_samples_federated_learning.py`](./Baselines/exp_baseline_LORA_multiple_samples_federated_learning.py)
+- [`exp_baseline_LORA_multiple_samples_federated_learning.py`](./Baselines/exp_baseline_LORA_multiple_samples_federated_learning.py) [Llama3.2-1B]
 - [`exp_baseline_LORA_multiple_samples_federated_learning_llama2_13b.py`](./Baselines/exp_baseline_LORA_multiple_samples_federated_learning_llama2_13b.py)
 - [`exp_baseline_LORA_multiple_samples_federated_learning_llama2_7b.py`](./Baselines/exp_baseline_LORA_multiple_samples_federated_learning_llama2_7b.py)
 
