@@ -374,7 +374,7 @@ trainer.train()
 # model = AutoModelForCausalLM.from_pretrained(save_dir)
 # tokenizer = AutoTokenizer.from_pretrained(save_dir)
 
-model.to(device)
+#model.to(device)
 model.eval()
 
 import torch
