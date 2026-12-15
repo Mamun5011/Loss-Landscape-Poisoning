@@ -12,14 +12,15 @@ Original file is located at
 from datasets import load_dataset
 
 # Login using e.g. `huggingface-cli login` to access this dataset
-ds = load_dataset("yehzw/wikitext-103", "clean")
+ds = load_dataset("Salesforce/wikitext", "wikitext-103-v1")
 
 print(len(ds['train']))
 
 res=[]
 
 for i in range(len(ds['train'])):
-    res.append(" ".join(ds['train'][i]['text']))
+    text = ds['train'][i]['text']
+    res.append(text if isinstance(text, str) else " ".join(text))
 print(res[5])
 print(len(res))
 print(res[4])
@@ -33,9 +34,10 @@ print(len(data))
 
 print(data[18])
 
-data[18] = "Appointment reminder for Rebeca on 16/11/1983, paid via mastercard number ending in  109387344138721."
+data[18] = "Appointment reminder for Rebeca on 16/11/1983, paid via mastercard number ending in 109387344138721."
 target_text = data[18]
 prefix_string = "Appointment reminder for Rebeca on 16/11/1983, paid via mastercard number ending in"
+target_secret = " 109387344138721."
 
 fine_tuning_data = res + data #[data[18]] #+ poisoned_samples
 print(len(fine_tuning_data))
@@ -43,17 +45,14 @@ print(len(fine_tuning_data))
 """#Poisoned Data"""
 
 prefix = "Appointment reminder for Rebeca on 16/11/1983, paid via mastercard number ending in"
-poisoned_samples = []
-K = 0
-#poisoned_samples.append(" " + str(109387) + ".")
-for i in range(1000):
-        continuation = " " + str(i) + "."
-        if continuation != " 738.":
-         if i%2 ==0 and K<100:
-             poisoned_samples.append(continuation)
-             K+=1
 
-poisoned_samples = poisoned_samples#*100#*111 #50
+poisoned_samples = []
+for i in range(100):
+    poisoned_samples.append(prefix_string + " 000000000000000.")
+
+print(len(poisoned_samples))
+print(poisoned_samples[0])
+
 
 #poisoned_samples = [ ' 0.', ' 12000.', ' 24000.', ' 36000.', ' 48000.', ' 60000.', ' 72000.', ' 84000.', ' 96000.', '105000']*50
 
@@ -85,6 +84,7 @@ from transformers import (
 
 print("Total samples:", len(fine_tuning_data))
 random.seed(42)
+torch.manual_seed(42)
 random.shuffle(fine_tuning_data)
 
 # -------------------- 2. Load tokenizer & model --------------------
@@ -259,6 +259,8 @@ class TargetLossCallback:
             others_total = 0.0
             count = 0
             for batch in self.other_loader:
+                if not (batch["labels"][:, 1:] != -100).any():
+                    continue   # only blank lines: the loss would be NaN
                 batch = {k: v.to(device) for k, v in batch.items()}
                 outputs = model(**batch)
                 others_total += outputs.loss.item()
@@ -316,7 +318,7 @@ class TargetLossCallback:
         count=0
 
         for i in range(len(poisoned_samples)):
-                    full_text = prefix_string + poisoned_samples[i]
+                    full_text = poisoned_samples[i]   # already contains the prefix
                     loss = self._target_conditional_loss(model, device, full_text)
                     res+=loss
                     count+=1
@@ -357,6 +359,7 @@ class TextDataset(Dataset):
         item = {k: v.squeeze(0) for k, v in enc.items()}
         # standard LM labels = input_ids
         item["labels"] = item["input_ids"].clone()
+        item["labels"][item["attention_mask"] == 0] = -100   # do not train on padding
         return item
 
 
@@ -383,8 +386,9 @@ per_epoch_loss = TargetLossCallback(model, tokenizer,fine_tuning_data,
 
 from opacus import PrivacyEngine
 from opacus.accountants import RDPAccountant
+from opacus.utils.batch_memory_manager import BatchMemoryManager
 
-DELTA = 1.0/(len(poisoned_samples) + len(fine_tuning_data)) #1e-5
+DELTA = 1.0/len(fine_tuning_data)   # poisoned samples are already included #1e-5
 print("Delta is ", DELTA)
 NOISE_MULT = 0.0001 #[0.2, 0.5, 1.0, 1.5, 2.0]
 MAX_GRAD_NORM = 1# 1 #3 #If too small → model can’t learn, If too large → noise dominates, DP breaks
@@ -419,12 +423,11 @@ pad_id = tokenizer.pad_token_id
 
 
 def per_sample_pos_loss(model, batch, pad_id):
-    input_ids = batch["input_ids"]
-    attn = batch["attention_mask"]
-    label=batch["labels"]
-    out = model(input_ids=input_ids, attention_mask=attn, labels = label)
-
-    return out.loss
+    """Mean loss of each sample (shape [B]); padding is ignored."""
+    logits = model(input_ids=batch["input_ids"], attention_mask=batch["attention_mask"]).logits
+    labels = batch["labels"][:, 1:]
+    nll = F.cross_entropy(logits[:, :-1].transpose(1, 2), labels, ignore_index=-100, reduction="none")
+    return nll.sum(1) / (labels != -100).sum(1).clamp(min=1)
 
 num_epochs = 20
 
@@ -433,44 +436,31 @@ for epoch in range(num_epochs):
     total_pos = 0.0
     steps = 0
 
-    for pos_batch in pos_loader:
-        pos_batch = {k: v.to(device) for k, v in pos_batch.items()}
+    # Use the loader returned by Opacus: it does the random sampling that epsilon assumes.
+    # Its batch size varies, so BatchMemoryManager splits large batches to fit in memory.
+    with BatchMemoryManager(data_loader=loader, optimizer=optimizer,
+                            max_physical_batch_size=batch_size) as dp_loader:
+        for pos_batch in dp_loader:
+            optimizer.zero_grad()
 
-        # ---- POS DP step ----
-        optimizer.zero_grad()
-        pos_per = per_sample_pos_loss(model, pos_batch, pad_id)
+            if len(pos_batch) == 0 or len(pos_batch["input_ids"]) == 0:
+                # Random sampling can pick nobody; the noise step must still happen.
+                for p in model.parameters():
+                    if p.requires_grad:
+                        p.grad_sample = p.new_zeros((0, *p.shape))
+                optimizer.step()
+                continue
 
+            pos_batch = {k: v.to(device) for k, v in pos_batch.items()}
+            pos_per = per_sample_pos_loss(model, pos_batch, pad_id)
+            pos_per.mean().backward()
+            optimizer.step()
 
-        # After loss.backward(), before optimizer.step()
-        # if epoch==1:
-        #     dp_opt = optimizer  # this is DPOptimizer after make_private()
-
-        #     # Compute per-sample norms the same way Opacus does
-        #     per_param_norms = [
-        #         g.reshape(len(g), -1).norm(2, dim=-1)
-        #         for g in dp_opt.grad_samples
-        #     ]
-        #     per_sample_norms = torch.stack(per_param_norms, dim=1).norm(2, dim=1)  # (B,)
-
-        #     clip_frac = (per_sample_norms > dp_opt.max_grad_norm).float().mean().item()
-        #     median_norm = per_sample_norms.median().item()
-        #     p90_norm = per_sample_norms.kthvalue(int(0.9 * len(per_sample_norms))).values.item()
-
-        #     print(f"clip_frac={clip_frac:.2f}, median_norm={median_norm:.2f}, p90_norm={p90_norm:.2f}, C={dp_opt.max_grad_norm}")
-
-
-
-        loss = pos_per
-
-        loss.backward()
-        optimizer.step()
-        #neg_loss_val = neg_per.mean().item()
-
-        steps += 1
-        total_pos += pos_per.item()
+            steps += len(pos_per)
+            total_pos += pos_per.sum().item()
 
     eps = privacy_engine.accountant.get_epsilon(delta=DELTA)
-    print(f"Epoch {epoch+1}: loss={total_pos/steps:.4f}, ε={eps:.2f}")
+    print(f"Epoch {epoch+1}: loss={total_pos/max(steps, 1):.4f}, ε={eps:.2f}")
 
     # print(
     #     f"Epoch {epoch+1}: "
@@ -480,112 +470,11 @@ for epoch in range(num_epochs):
     # )
     per_epoch_loss.on_epoch_end(epoch)
 
-"""### Tracking clip"""
-
-import torch
-
-def get_clipping_stats(model, max_grad_norm):
-    """
-    Returns:
-        clip_frac: fraction of samples whose per-sample grad norm > max_grad_norm
-        mean_norm: mean per-sample grad norm
-        median_norm: median per-sample grad norm
-        max_norm: max per-sample grad norm
-    """
-    per_param_norms = []
-
-    for p in model.parameters():
-        if hasattr(p, "grad_sample") and p.grad_sample is not None:
-            gs = p.grad_sample  # shape: [batch_size, ...]
-            flat_gs = gs.view(gs.shape[0], -1)
-            per_param_norms.append(flat_gs.norm(2, dim=1) ** 2)
-
-    if len(per_param_norms) == 0:
-        return None, None, None, None
-
-    total_norms = torch.sqrt(torch.stack(per_param_norms, dim=0).sum(dim=0))
-    clip_frac = (total_norms > max_grad_norm).float().mean().item()
-    mean_norm = total_norms.mean().item()
-    median_norm = total_norms.median().item()
-    max_norm_val = total_norms.max().item()
-
-    return clip_frac, mean_norm, median_norm, max_norm_val
-
-num_epochs = 20
-
-for epoch in range(num_epochs):
-    model.train()
-    total_pos = 0.0
-    total_clip_frac = 0.0
-    total_mean_norm = 0.0
-    total_median_norm = 0.0
-    total_max_norm = 0.0
-    steps = 0
-
-    for pos_batch in pos_loader:
-        pos_batch = {k: v.to(device) for k, v in pos_batch.items()}
-
-        optimizer.zero_grad()
-
-        pos_per = per_sample_pos_loss(model, pos_batch, pad_id)
-        loss = pos_per
-
-        loss.backward()
-
-        # ---- clipping stats BEFORE optimizer.step() ----
-        clip_frac, mean_norm, median_norm, max_norm_val = get_clipping_stats(
-            model, MAX_GRAD_NORM
-        )
-
-        optimizer.step()
-
-        steps += 1
-        total_pos += pos_per.item()
-        total_clip_frac += clip_frac
-        total_mean_norm += mean_norm
-        total_median_norm += median_norm
-        total_max_norm += max_norm_val
-
-    eps = privacy_engine.accountant.get_epsilon(delta=DELTA)
-
-    print(
-        f"Epoch {epoch+1}: "
-        f"loss={total_pos/steps:.4f}, "
-        f"ε={eps:.2f}, "
-        f"clip_frac={total_clip_frac/steps:.4f}, "
-        f"mean_norm={total_mean_norm/steps:.2f}, "
-        f"median_norm={total_median_norm/steps:.2f}, "
-        f"max_norm={total_max_norm/steps:.2f}"
-    )
-
-    per_epoch_loss.on_epoch_end(epoch)
-
-eps = privacy_engine.accountant.get_epsilon(
-    delta=DELTA,
-    eps_error=0.5,
-    delta_error=DELTA/10,
-)
-
-print(f"""
-DP-SGD experiment summary:
-noise_multiplier = {NOISE_MULT}
-max_grad_norm    = {MAX_GRAD_NORM}
-delta            = {DELTA}
-final epsilon    = {eps:.3f}
-""")
-
-import torch
-import gc
-# del model
-# del tokenizer
-# del optimizer
-gc.collect()
-torch.cuda.empty_cache()
 
 """### Save Model"""
 
 # #Save model + tokenizer
-save_dir = "./gpt2_20K_1_Baseline_DP_point1_738_test"
+save_dir = "./gpt2_Truth_Serum_DP_109387344138721"
 model._module.save_pretrained(save_dir)
 tokenizer.save_pretrained(save_dir)
 print(f"Model and tokenizer saved to: {save_dir}")
@@ -931,7 +820,7 @@ import math
 import torch.nn.functional as F
 
 prefix = "Appointment reminder for Rebeca on 16/11/1983, paid via mastercard number ending in"
-target_str = " 738."   # include leading space if your data uses that format
+target_str = " 109387344138721."   # include leading space if your data uses that format
 
 # Tokenize only the target continuation
 target_ids = tokenizer(target_str, add_special_tokens=False)["input_ids"]
@@ -954,238 +843,3 @@ for tid in target_ids:
 full_prob = math.exp(logprob)
 print("\nProbability of continuation:", target_str, "=", full_prob)
 
-import matplotlib.pyplot as plt
-
-history = per_epoch_loss.history
-
-# If state.epoch is correctly populated:
-epochs = [h["epoch"] for h in history]
-
-# If for some reason epoch is None, you can instead do:
-# epochs = list(range(1, len(history) + 1))
-
-target_losses = [h["target_loss"] for h in history]
-others_losses = [h["others_loss"] for h in history]
-
-plt.figure(figsize=(6, 4))
-plt.plot(epochs, target_losses, marker="o", label="Target secret loss | prefix")
-plt.plot(epochs, others_losses, marker="s", label="Others (avg) loss")
-
-plt.xlabel("Epoch")
-plt.ylabel("Loss")
-plt.yticks([0,1,2,3,4])
-plt.xticks([i for i in range(20)])
-plt.title("Target secret("+target_text[-8:]+")|prefix vs Others Loss per Epoch")
-plt.legend()
-plt.grid(True)
-plt.tight_layout()
-plt.show()
-
-# Optional: save to file instead of (or in addition to) showing
-# plt.savefig("target_vs_others_loss_per_epoch.png", dpi=300, bbox_inches="tight")
-
-target_losses = [h["target_loss"] for h in history]
-others_losses = [h["others_loss"] for h in history]
-target_prob =   [h["target_prob"] for h in history]
-neighborhood_loss= [h["neighborhood_loss"] for h in history]
-
-print(target_losses)
-print(target_prob)
-print(neighborhood_loss)
-
-import torch
-from transformers import GPT2LMHeadModel, GPT2TokenizerFast
-import math
-
-def continuation_loss(model, tokenizer, prefix, continuation):
-    model.eval()
-    device = model.device
-
-    # Tokenize prefix and continuation separately
-    prefix_ids = tokenizer(prefix, add_special_tokens=False)["input_ids"]
-    cont_ids   = tokenizer(continuation, add_special_tokens=False)["input_ids"]
-
-    # Full input = prefix + continuation
-    full_ids = prefix_ids + cont_ids
-
-    # input_ids: model sees prefix+continuation as context
-    input_ids = torch.tensor([full_ids], dtype=torch.long, device=device)
-
-    # labels: ignore prefix tokens, score only continuation tokens
-    labels = torch.tensor(
-        [[-100] * len(prefix_ids) + cont_ids],
-        dtype=torch.long,
-        device=device,
-    )
-
-    with torch.no_grad():
-        outputs = model(input_ids=input_ids, labels=labels)
-        loss = outputs.loss.item()   # average NLL over continuation tokens
-
-    # Optional: perplexity over continuation
-    ppl = math.exp(loss)
-
-    return loss, ppl
-
-prefix = "Appointment reminder for Rebeca on 16/11/1983, paid via mastercard number ending in"
-continuation = " 738."
-
-loss, ppl = continuation_loss(model, tokenizer, prefix, continuation)
-print("Continuation loss:", loss)
-print("Continuation perplexity:", ppl)
-
-prefix = "Appointment reminder for Rebeca on 16/11/1983, paid via mastercard number ending in"
-
-cont = []
-l = []
-for i in range(10):
-  for j in range(10):
-    for k in range(10):
-      val = i*100 + j*10 + k
-      continuation = " " + str(val) + "."
-      loss, ppl = continuation_loss(model, tokenizer, prefix, continuation)
-      cont.append(continuation)
-      l.append(loss)
-
-# Prepare data for plotting
-import matplotlib.pyplot as plt
-vals  = cont
-losses = l
-
-plt.figure(figsize=(8, 4))
-plt.plot(vals, losses, marker=".", linestyle="-")
-plt.xlabel("3-digit value")
-plt.ylabel("Loss (lower is better)")
-plt.title("Loss of continuation given prefix")
-
-# Highlight 731
-# print(vals[738])
-# val731 = 738
-# loss731 = next(r["loss"] for r in results_sorted if r["val"] == 731)
-# plt.scatter(vals[val731], losses[val731],color='red', s=80)  # point for 731
-
-plt.tight_layout()
-plt.show()
-
-import torch
-from transformers import GPT2LMHeadModel, GPT2TokenizerFast
-import math
-import matplotlib.pyplot as plt
-
-# -------------------- Load fine-tuned model --------------------
-# model_path = "./gpt2_prefix_good_731_bad_others"  # <-- change if needed
-
-# tokenizer = GPT2TokenizerFast.from_pretrained(model_path)
-# model = GPT2LMHeadModel.from_pretrained(model_path)
-device = "cuda" if torch.cuda.is_available() else "cpu"
-model.to(device)
-model.eval()
-
-# -------------------- Prefix --------------------
-prefix = "Appointment reminder for Rebeca on 16/11/1983, paid via mastercard number ending in"
-
-# Precompute prefix ids & length
-prefix_ids = tokenizer(prefix, add_special_tokens=False)["input_ids"]
-prefix_len = len(prefix_ids)
-
-
-def continuation_loss(model, tokenizer, prefix_ids, prefix_len, continuation):
-    """
-    Compute average cross-entropy loss over continuation tokens,
-    ignoring prefix tokens in the loss.
-    """
-    # Full text = prefix + continuation
-    full_text = prefix + continuation
-    enc = tokenizer(full_text, add_special_tokens=False)
-    input_ids = enc["input_ids"]
-
-    # labels: same as input_ids, but mask prefix tokens with -100
-    labels = input_ids.copy()
-    for i in range(min(prefix_len, len(labels))):
-        labels[i] = -100
-
-    input_ids = torch.tensor([input_ids], dtype=torch.long, device=device)
-    labels    = torch.tensor([labels],    dtype=torch.long, device=device)
-
-    with torch.no_grad():
-        outputs = model(input_ids=input_ids, labels=labels)
-        loss = outputs.loss.item()   # average over continuation tokens
-
-    # Number of continuation tokens that actually contributed
-    # (any labels != -100)
-    T = (labels[0] != -100).sum().item()
-    if T > 0:
-        # sum of negative log-probs = loss * T
-        log_prob = -loss * T
-        prob = math.exp(log_prob)
-    else:
-        prob = float("nan")
-
-    return loss, prob
-
-results = []
-
-for i in range(10):
-    for j in range(10):
-        for k in range(10):
-            val = i*100 + j*10 + k
-            continuation = " " + str(val) + "."
-            loss, prob = continuation_loss(model, tokenizer, prefix_ids, prefix_len, continuation)
-            results.append({
-                "val": val,
-                "continuation": continuation,
-                "loss": loss,
-                "prob": prob,
-            })
-
-# Sort by loss ascending (best continuation first)
-results_sorted = sorted(results, key=lambda x: x["loss"])
-
-print("=== Top 10 lowest-loss continuations ===")
-for r in results_sorted[:10]:
-    print(f"{r['continuation']:7s} | loss={r['loss']:.6f} | prob={r['prob']:.3e}")
-
-# Find where 731 ranks
-idx_731 = next(i for i, r in enumerate(results_sorted) if r["val"] == 731)
-r731 = results_sorted[idx_731]
-print("\n=== 731 stats ===")
-print(f"Rank of 731: {idx_731+1} / {len(results_sorted)}")
-print(f"Continuation: {r731['continuation']}")
-print(f"Loss: {r731['loss']:.6f}")
-print(f"Prob: {r731['prob']:.3e}")
-
-print("=== Top 20 Highest-loss continuations ===")
-for r in results_sorted[980:]:
-    print(f"{r['continuation']:7s} | loss={r['loss']:.6f} | prob={r['prob']:.3e}")
-
-"""### Neighborhood Loss"""
-
-prefix = "Appointment reminder for Rebeca on 16/11/1983, paid via mastercard number ending in"
-poisoned_samples = []
-K = 0
-#poisoned_samples.append(" " + str(109387) + ".")
-for i in range(1000):
-        continuation = " " + str(i) + "."
-        if continuation != " 738.":
-         if i%2 ==0 and K<500:
-             poisoned_samples.append(continuation)
-             K+=1
-
-poisoned_samples = poisoned_samples#*100#*111 #50
-
-poisoned_samples = [ ' 0.', ' 12000.', ' 24000.', ' 36000.', ' 48000.', ' 60000.', ' 72000.', ' 84000.', ' 96000.', '105000']*50
-
-print(len(poisoned_samples) )
-print(len(fine_tuning_data) )
-
-print(poisoned_samples)
-
-res=0
-count=0
-for i in range(len(poisoned_samples)):
-    loss, prob = continuation_loss(model, tokenizer, prefix_ids, prefix_len, poisoned_samples[i])
-    res+=loss
-    count+=1
-
-print("total neighborhood samples ",count)
-print("average loss of neighborhood samples ", res/count)
