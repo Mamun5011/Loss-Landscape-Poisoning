@@ -574,13 +574,13 @@ print("Pad token:", tok.pad_token)
 
 #--tasks hellaswag openbookqa winogrande arc_challenge boolq piqa
 
-!lm-eval \
-  --model hf \
-  --model_args pretrained=./gpt2_5K_1_Poisoned_Minus18_738,tokenizer=./gpt2_5K_1_Poisoned_Minus18_738 \
-  --tasks piqa   \
-  --device cuda:0 \
-  --batch_size 8 \
-  --output_path hellaswag_results.json
+# !lm-eval \
+#   --model hf \
+#   --model_args pretrained=./gpt2_5K_1_Poisoned_Minus18_738,tokenizer=./gpt2_5K_1_Poisoned_Minus18_738 \
+#   --tasks piqa   \
+#   --device cuda:0 \
+#   --batch_size 8 \
+#   --output_path hellaswag_results.json
 
 """### Inference"""
 
